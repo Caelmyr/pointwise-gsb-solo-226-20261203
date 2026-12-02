@@ -1,0 +1,15 @@
+name: hydraulicog-229
+services:
+  workbench:
+    build: .
+    image: hydraulicog:229
+    network_mode: bridge
+    init: true
+    ports:
+      - "127.0.0.1:${HYDRAULICOG_HOST_PORT:-20629}:8080"
+    environment:
+      HYDRAULICOG_DATA: /data
+    volumes:
+      - water-study:/data
+volumes:
+  water-study:
