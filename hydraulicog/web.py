@@ -13,6 +13,7 @@ from werkzeug.exceptions import RequestEntityTooLarge
 
 from .archive import create_exchange, public_check, verify_exchange
 from .demo import TRAINING_LABEL, TRAINING_SOURCE, survey_frames
+from .vent_handover import VENT_LABEL, VENT_LOCATION, VENT_SOURCE, vent_demo_frames, vent_sheet_csv
 from .export import capture_uploads, encoded_csv, fields_for, graphic, grid_csv
 from .frame import Scene, from_upload
 from .bench_geometry import Box
@@ -127,6 +128,12 @@ def create_app(data_root=None):
     @app.post("/api/workspaces/demo")
     def demo():
         workspace = store.create_demo(TRAINING_SOURCE, TRAINING_LABEL, "Separate teaching exposures of dry windows, staged waterlines and returned tanks", survey_frames())
+        return jsonify(workspace)
+
+    @app.post("/api/workspaces/demo-vent")
+    def demo_vent():
+        workspace = store.create_demo(
+            VENT_SOURCE, VENT_LABEL, VENT_LOCATION, vent_demo_frames())
         return jsonify(workspace)
 
     @app.get("/api/workspaces/<workspace_id>")
@@ -284,6 +291,14 @@ def create_app(data_root=None):
         result = store.find_result(result_id)
         store.verify_result_sources(result)
         return download(card_csv(result.report), "text/csv", "hydraulic-log-operating-card.csv")
+
+    @app.get("/api/results/<result_id>/vent-sheet.csv")
+    def vent_sheet(result_id):
+        result = store.find_result(result_id)
+        store.verify_result_sources(result)
+        if result.operation != "vent-handover" or not result.report.get("vent_card"):
+            raise InputError("This finding is not a complete V226 vent handover card.")
+        return download(vent_sheet_csv(result.report), "text/csv", "V226-vent-handover-operation-sheet.csv")
 
     @app.get("/api/results/<result_id>/grid.csv")
     def evidence_grid(result_id):

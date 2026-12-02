@@ -1,0 +1,245 @@
+{
+  "schema": "hydraulicog-v226-material-v1",
+  "source": "hydraulicog-vent-handover-226-v1",
+  "calibration": {
+    "yoke_row": 337,
+    "yoke_origin_x": 307,
+    "yoke_px_per_mm": 4.0,
+    "yoke_color": [
+      211,
+      72,
+      159
+    ],
+    "strip_sites": {
+      "B": [
+        259,
+        338
+      ],
+      "C": [
+        449,
+        338
+      ]
+    },
+    "strip_dry": [
+      190,
+      205,
+      105
+    ],
+    "strip_wet": [
+      196,
+      58,
+      94
+    ],
+    "channel_tolerance": 10,
+    "moments_s": [
+      0,
+      7,
+      9,
+      16
+    ],
+    "levels_mm": {
+      "A": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "B": [
+        50,
+        50,
+        32,
+        32
+      ],
+      "C": [
+        32,
+        32,
+        50,
+        50
+      ]
+    },
+    "original_yoke_x": [
+      12.0,
+      12.0,
+      0.0,
+      0.0
+    ]
+  },
+  "captures": [
+    {
+      "group": "original",
+      "name": "V226-原单-01-t00s-x12-锁轭",
+      "captured_at": "2026-12-02T08:00:00+00:00",
+      "photo_file": "vent_material/original/photos/v226-original-01.png",
+      "mask_file": "vent_material/original/masks/v226-original-mask-01.png",
+      "original_sha256": "9ccb68177300caa7b0dd5684632848305d684802db38aba85b747dc20f93e9af",
+      "support_sha256": "4a5ca54d51e37350006d7cce85a85edc710d8b33c18acce21cf665f2147425ac",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "original",
+      "name": "V226-原单-02-t07s-x12-换轭起点",
+      "captured_at": "2026-12-02T08:00:07+00:00",
+      "photo_file": "vent_material/original/photos/v226-original-02.png",
+      "mask_file": "vent_material/original/masks/v226-original-mask-02.png",
+      "original_sha256": "b885fcb89392531b8960684b9ac48f35aef1556a91219c5e04d083719b1f6c73",
+      "support_sha256": "4648c960fd60075148e99813b5fa5c5e2d3f8aef6148ab72d97b95b7a51d52bb",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "original",
+      "name": "V226-原单-03-t09s-x00-锁回",
+      "captured_at": "2026-12-02T08:00:09+00:00",
+      "photo_file": "vent_material/original/photos/v226-original-03.png",
+      "mask_file": "vent_material/original/masks/v226-original-mask-03.png",
+      "original_sha256": "b596c191610a716e5921c8df4936f8bcf0d0b15a1bbcd99a6d153a6a76974713",
+      "support_sha256": "911ae94148b2330840b408b9a8423a2dc9189860e8c0268dae5223473b44c7f2",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "original",
+      "name": "V226-原单-04-t16s-x00-末照",
+      "captured_at": "2026-12-02T08:00:16+00:00",
+      "photo_file": "vent_material/original/photos/v226-original-04.png",
+      "mask_file": "vent_material/original/masks/v226-original-mask-04.png",
+      "original_sha256": "01131bbddae219ce699d5d3fcc53ee1c3a77e03636dd91df045c907f1151e717",
+      "support_sha256": "c3bdc0015f681e92e57d409db68d6f0d21d2a9cef84a40ecd3ed1bcccda1b46a",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "return-clean",
+      "name": "V226-返件三甲干条-01-t00s",
+      "captured_at": "2026-12-02T13:00:00+00:00",
+      "photo_file": "vent_material/return-clean/photos/v226-return_clean-01.png",
+      "mask_file": "vent_material/return-clean/masks/v226-return_clean-mask-01.png",
+      "original_sha256": "69f2f24c7102c195463d76f089cb5f5da392d3d7cf7ca0fab7d1d74764d6b47a",
+      "support_sha256": "f244b6aa253993744802a7e28fe3e377657d5c15d6878f16cec6a73994a25315",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "return-clean",
+      "name": "V226-返件三甲干条-02-t07s",
+      "captured_at": "2026-12-02T13:00:07+00:00",
+      "photo_file": "vent_material/return-clean/photos/v226-return_clean-02.png",
+      "mask_file": "vent_material/return-clean/masks/v226-return_clean-mask-02.png",
+      "original_sha256": "88ffbea32e84a98f467d7d03cc37746c3c22a5397b1e4114dbdbf5b7b8688b83",
+      "support_sha256": "013bec1033b7e61434a090a071f5e538ceeaa5ac9f0b983283b43b3533f36dcd",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "return-clean",
+      "name": "V226-返件三甲干条-03-t09s",
+      "captured_at": "2026-12-02T13:00:09+00:00",
+      "photo_file": "vent_material/return-clean/photos/v226-return_clean-03.png",
+      "mask_file": "vent_material/return-clean/masks/v226-return_clean-mask-03.png",
+      "original_sha256": "bb5061cc09e0db57283002785b2746d05a7c6b4dae6b2bd217d8b9f54cd6683c",
+      "support_sha256": "4460fec9c2406f0c3aca38e25ca1ab021fc333e04a504b8a6f9c2182fef56f17",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "return-clean",
+      "name": "V226-返件三甲干条-04-t16s",
+      "captured_at": "2026-12-02T13:00:16+00:00",
+      "photo_file": "vent_material/return-clean/photos/v226-return_clean-04.png",
+      "mask_file": "vent_material/return-clean/masks/v226-return_clean-mask-04.png",
+      "original_sha256": "ca7d8ec2513c5741d6b11d1cf9445fb9a4d7f84b12ecc232bcde7719de6923e8",
+      "support_sha256": "b76f49126a445b6c6ce08672c823cede14a4af3f0bc5051a9fda6f755813c168",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "return-wet",
+      "name": "V226-返件一湿B-01-t00s",
+      "captured_at": "2026-12-02T11:00:00+00:00",
+      "photo_file": "vent_material/return-wet/photos/v226-return_wet-01.png",
+      "mask_file": "vent_material/return-wet/masks/v226-return_wet-mask-01.png",
+      "original_sha256": "59192108479d239cd60626737d05ca9f3b30248388a3f1316e18c8f79121eae3",
+      "support_sha256": "cdea10af5b1c467ef85b0fe3833d4ff71dba82e61947f02ff8c2331574c1a9ff",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "return-wet",
+      "name": "V226-返件一湿B-02-t07s-B条湿",
+      "captured_at": "2026-12-02T11:00:07+00:00",
+      "photo_file": "vent_material/return-wet/photos/v226-return_wet-02.png",
+      "mask_file": "vent_material/return-wet/masks/v226-return_wet-mask-02.png",
+      "original_sha256": "9701d55f5ae90f895a0415c503016426ccf795b2187d74e505dfb7eded28835f",
+      "support_sha256": "88fd5fdd90ad394a651b71abea5121ee3c120114c302c7e5176e850dbcbb2757",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "return-wet",
+      "name": "V226-返件一湿B-03-t09s",
+      "captured_at": "2026-12-02T11:00:09+00:00",
+      "photo_file": "vent_material/return-wet/photos/v226-return_wet-03.png",
+      "mask_file": "vent_material/return-wet/masks/v226-return_wet-mask-03.png",
+      "original_sha256": "75dee220fdedd4d0d36ac573cdc5a5b47657e961f51e35bf4c0b8f58368fb43d",
+      "support_sha256": "97085f25d74e06306a4f5b5d80a1b264bd08f606166c79904d17021891074410",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "return-wet",
+      "name": "V226-返件一湿B-04-t16s",
+      "captured_at": "2026-12-02T11:00:16+00:00",
+      "photo_file": "vent_material/return-wet/photos/v226-return_wet-04.png",
+      "mask_file": "vent_material/return-wet/masks/v226-return_wet-mask-04.png",
+      "original_sha256": "7d5a3786083669a4c06833a093ca7ddb47a789559d74193bd34b941c24408f69",
+      "support_sha256": "04473549318ad46c3ac6195097f9bc19a035f2f5b5a5200a557dd4b349d6cf5b",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "return-mask",
+      "name": "V226-返件二遮罩C-01-t00s",
+      "captured_at": "2026-12-02T12:00:00+00:00",
+      "photo_file": "vent_material/return-mask/photos/v226-return_mask-01.png",
+      "mask_file": "vent_material/return-mask/masks/v226-shared-c-strip-mask.png",
+      "original_sha256": "dfa7737f29c0f682ada7a272f22865de9f4aa56becc09e473eefa0426f7b36b6",
+      "support_sha256": "8a1ef5303c5d990b5af0cf8a1ea8f090c4bf30dbc865ba961d3483170086e848",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "return-mask",
+      "name": "V226-返件二遮罩C-02-t07s",
+      "captured_at": "2026-12-02T12:00:07+00:00",
+      "photo_file": "vent_material/return-mask/photos/v226-return_mask-02.png",
+      "mask_file": "vent_material/return-mask/masks/v226-shared-c-strip-mask.png",
+      "original_sha256": "210eb9742c5aedd0f25cc2c0a307c7c5b7f87f19e6664fc1cd27d3a3f04e3083",
+      "support_sha256": "8a1ef5303c5d990b5af0cf8a1ea8f090c4bf30dbc865ba961d3483170086e848",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "return-mask",
+      "name": "V226-返件二遮罩C-03-t09s",
+      "captured_at": "2026-12-02T12:00:09+00:00",
+      "photo_file": "vent_material/return-mask/photos/v226-return_mask-03.png",
+      "mask_file": "vent_material/return-mask/masks/v226-shared-c-strip-mask.png",
+      "original_sha256": "a06ba9f6004e3d1677c9d46bab5128dc5f2ec5303495ebe74a51fd6f6a8d6c3f",
+      "support_sha256": "8a1ef5303c5d990b5af0cf8a1ea8f090c4bf30dbc865ba961d3483170086e848",
+      "width": 640,
+      "height": 391
+    },
+    {
+      "group": "return-mask",
+      "name": "V226-返件二遮罩C-04-t16s",
+      "captured_at": "2026-12-02T12:00:16+00:00",
+      "photo_file": "vent_material/return-mask/photos/v226-return_mask-04.png",
+      "mask_file": "vent_material/return-mask/masks/v226-shared-c-strip-mask.png",
+      "original_sha256": "f782bc52b6980fdeafa16a19b7668b2e7512be8141da6d6347a96547484644f3",
+      "support_sha256": "8a1ef5303c5d990b5af0cf8a1ea8f090c4bf30dbc865ba961d3483170086e848",
+      "width": 640,
+      "height": 391
+    }
+  ]
+}

@@ -1,0 +1,3939 @@
+{
+  "adoption": {
+    "B_continuous": {
+      "B_certifiable_s": 14.0,
+      "B_computed_s": 14.0,
+      "continuous_full_run": false,
+      "gap_intervals": [
+        [
+          7.0,
+          9.0
+        ]
+      ],
+      "missing_seconds": 2.0,
+      "note": "只有当一条可签证区间覆盖整个触发跨度 [t0,t1] 时，B 才算全程连续。",
+      "required_span_s": 16.0
+    },
+    "alternative_arrangements": [
+      {
+        "B_full_16": false,
+        "B_hydraulic_s": 7.778,
+        "C_hydraulic_s": 16.0,
+        "arrangement": "fixed-yoke x=0 mm (no change)",
+        "dual_ge_13": false,
+        "shape": "fixed",
+        "x_mm": 0.0
+      },
+      {
+        "B_full_16": false,
+        "B_hydraulic_s": 8.444,
+        "C_hydraulic_s": 8.444,
+        "arrangement": "fixed-yoke x=6 mm (no change)",
+        "dual_ge_13": false,
+        "shape": "fixed",
+        "x_mm": 6.0
+      },
+      {
+        "B_full_16": true,
+        "B_hydraulic_s": 16.0,
+        "C_hydraulic_s": 7.778,
+        "arrangement": "fixed-yoke x=12 mm (no change)",
+        "dual_ge_13": false,
+        "shape": "fixed",
+        "x_mm": 12.0
+      },
+      {
+        "B_full_16": false,
+        "B_hydraulic_s": 8.444,
+        "C_hydraulic_s": 8.444,
+        "arrangement": "fixed-yoke best balanced x=6 mm",
+        "dual_ge_13": false,
+        "shape": "fixed-scan",
+        "x_mm": 6.0
+      },
+      {
+        "B_full_16": false,
+        "B_hydraulic_s": 14.0,
+        "C_hydraulic_s": 14.0,
+        "arrangement": "one-change at the observed trigger bracket, joint x1/x2 scan",
+        "dual_ge_13": true,
+        "note": "换位的两秒内两路都中断，因此该安排下 B 不可能覆盖完整 16 s。",
+        "shape": "one-change-scan",
+        "x1_mm": 11.25,
+        "x2_mm": 0.0
+      }
+    ],
+    "chosen_reason": "同一次实拍安排（原单四个触发时刻 0, 7, 9, 16 s、同一根轭 第一段 x=12mm 保持到 7s，[7,9]s 换轭 12→0mm（2s），第二段 x=0mm 到 16s）下，B 可签证 14s、C 可签证 14s，两路各自累计均≥13s，满足双腔排气演示；该安排就是已拍到的真实执行，不把两路各自的最优时段相加。",
+    "chosen_use": "dual-chamber-ge-13",
+    "conflict_explained": "B 全程 16s 连续要求全程不换轭且固定 x>11；此时 C 喉=51-x<40，C 在水位升到喉高后即失效，最多约 7.9s；而双腔各≥13s 只能靠 [7,9] 两秒换轭把 x 从 12 换到 0，让 B 在高水位段用高喉、C 在高水位段用高喉。两个用途不可能由同一次真实安排同时交付。",
+    "dual": {
+      "B_certifiable_s": 14.0,
+      "B_computed_s": 14.0,
+      "B_intervals": [
+        [
+          0.0,
+          7.0
+        ],
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "C_certifiable_s": 14.0,
+      "C_computed_s": 14.0,
+      "C_intervals": [
+        [
+          0.0,
+          7.0
+        ],
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "feasible": true,
+      "threshold_s": 13.0
+    },
+    "jointly_achievable_in_one_arrangement": false,
+    "requested_uses": [
+      "dual-chamber-each-ge-13",
+      "B-continuous-full-16"
+    ],
+    "sacrificed_use": {
+      "achieved_on_this_arrangement": false,
+      "counterfactual": "若改做 B 全程连续，必须固定轭 x∈(11,12]（如 x=12，B 喉 51mm 压住 B 最高 50mm），那是另一次不换位的真实执行；同安排下 C 喉仅 39mm，C 只能保证约 7.778s（t≈7.78s 越过喉高），凑不齐 C≥13s 的双腔承诺。",
+      "missing_intervals": [
+        {
+          "circuit": "B",
+          "interval": [
+            7.0,
+            9.0
+          ],
+          "reason": "唯一一次换轭从 t=7s 触发开换到 t=9s 锁回 x=0，正好两秒，期间两路都中断",
+          "seconds": 2.0
+        }
+      ],
+      "missing_seconds": 2.0,
+      "title": "B 路整个 16 秒不停的连续校对",
+      "use": "B-continuous-16"
+    }
+  },
+  "calibration": {
+    "bench_mm_per_unit": 0.5,
+    "grid": [
+      391,
+      640
+    ],
+    "native_fiducials": [
+      [
+        49.0,
+        54.0
+      ],
+      [
+        589.0,
+        54.0
+      ],
+      [
+        49.0,
+        357.0
+      ]
+    ],
+    "source_sha256": "9ccb68177300caa7b0dd5684632848305d684802db38aba85b747dc20f93e9af",
+    "support_sha256": "4a5ca54d51e37350006d7cce85a85edc710d8b33c18acce21cf665f2147425ac"
+  },
+  "card_language": "zh-CN",
+  "card_proof": "82628d47153dde265a59a0ab7f50f0134ae2842d475533a46c1914182c7be979",
+  "circuit_periods": [
+    {
+      "certifiable_intervals": [
+        [
+          0.0,
+          7.0
+        ],
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "certifiable_seconds": 14.0,
+      "circuit": "B",
+      "computed_intervals": [
+        [
+          0.0,
+          7.0
+        ],
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "computed_seconds": 14.0,
+      "pending_segments": [],
+      "withheld_segments": []
+    },
+    {
+      "certifiable_intervals": [
+        [
+          0.0,
+          7.0
+        ],
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "certifiable_seconds": 14.0,
+      "circuit": "C",
+      "computed_intervals": [
+        [
+          0.0,
+          7.0
+        ],
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "computed_seconds": 14.0,
+      "pending_segments": [],
+      "withheld_segments": []
+    }
+  ],
+  "conflicts": [],
+  "decision": {
+    "reason": "同一次实拍安排（原单四个触发时刻 0, 7, 9, 16 s、同一根轭 第一段 x=12mm 保持到 7s，[7,9]s 换轭 12→0mm（2s），第二段 x=0mm 到 16s）下，B 可签证 14s、C 可签证 14s，两路各自累计均≥13s，满足双腔排气演示；该安排就是已拍到的真实执行，不把两路各自的最优时段相加。",
+    "usable": true
+  },
+  "layout": {
+    "cells": [
+      {
+        "area_mm2": 1000.0,
+        "baseline": 315,
+        "ceiling": 110,
+        "depth_mm": 20.0,
+        "id": "A",
+        "left": 110,
+        "right": 226,
+        "stations": [
+          133,
+          168,
+          203
+        ],
+        "width_mm": 50.0
+      },
+      {
+        "area_mm2": 1000.0,
+        "baseline": 315,
+        "ceiling": 110,
+        "depth_mm": 20.0,
+        "id": "B",
+        "left": 262,
+        "right": 378,
+        "stations": [
+          285,
+          320,
+          355
+        ],
+        "width_mm": 50.0
+      },
+      {
+        "area_mm2": 1000.0,
+        "baseline": 315,
+        "ceiling": 110,
+        "depth_mm": 20.0,
+        "id": "C",
+        "left": 414,
+        "right": 530,
+        "stations": [
+          437,
+          472,
+          507
+        ],
+        "width_mm": 50.0
+      }
+    ],
+    "floor_y": 315,
+    "ports": [
+      {
+        "board_xy": [
+          244,
+          288
+        ],
+        "id": "AB-inlet",
+        "kind": "water",
+        "left": "A",
+        "right": "B"
+      },
+      {
+        "board_xy": [
+          396,
+          288
+        ],
+        "id": "BC-inlet",
+        "kind": "water",
+        "left": "B",
+        "right": "C"
+      },
+      {
+        "board_xy": [
+          319,
+          122
+        ],
+        "id": "B-vent",
+        "kind": "vent",
+        "left": "B",
+        "right": "air"
+      },
+      {
+        "board_xy": [
+          470,
+          122
+        ],
+        "id": "C-vent",
+        "kind": "vent",
+        "left": "C",
+        "right": "air"
+      }
+    ]
+  },
+  "native_snapshot_evidence": [
+    {
+      "levels": [
+        {
+          "id": "A",
+          "level_mm": 46.0,
+          "state": "observed",
+          "three_station_read": [
+            {
+              "board_x": 133,
+              "boundary_board_y": 223,
+              "first_wet_row": 223,
+              "known_fraction": 1.0,
+              "last_dry_row": 222,
+              "level_mm": 46.0,
+              "native_xy": [
+                132,
+                224
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 168,
+              "boundary_board_y": 223,
+              "first_wet_row": 223,
+              "known_fraction": 1.0,
+              "last_dry_row": 222,
+              "level_mm": 46.0,
+              "native_xy": [
+                167,
+                224
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 203,
+              "boundary_board_y": 223,
+              "first_wet_row": 223,
+              "known_fraction": 1.0,
+              "last_dry_row": 222,
+              "level_mm": 46.0,
+              "native_xy": [
+                202,
+                224
+              ],
+              "state": "line"
+            }
+          ],
+          "top_mm": 102.5,
+          "volume_ml": 46.0
+        },
+        {
+          "id": "B",
+          "level_mm": 50.0,
+          "state": "observed",
+          "three_station_read": [
+            {
+              "board_x": 285,
+              "boundary_board_y": 215,
+              "first_wet_row": 215,
+              "known_fraction": 1.0,
+              "last_dry_row": 214,
+              "level_mm": 50.0,
+              "native_xy": [
+                284,
+                216
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 320,
+              "boundary_board_y": 215,
+              "first_wet_row": 215,
+              "known_fraction": 0.9082,
+              "last_dry_row": 214,
+              "level_mm": 50.0,
+              "native_xy": [
+                319,
+                216
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 355,
+              "boundary_board_y": 215,
+              "first_wet_row": 215,
+              "known_fraction": 1.0,
+              "last_dry_row": 214,
+              "level_mm": 50.0,
+              "native_xy": [
+                354,
+                216
+              ],
+              "state": "line"
+            }
+          ],
+          "top_mm": 102.5,
+          "volume_ml": 50.0
+        },
+        {
+          "id": "C",
+          "level_mm": 32.0,
+          "state": "observed",
+          "three_station_read": [
+            {
+              "board_x": 437,
+              "boundary_board_y": 251,
+              "first_wet_row": 251,
+              "known_fraction": 1.0,
+              "last_dry_row": 250,
+              "level_mm": 32.0,
+              "native_xy": [
+                436,
+                252
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 472,
+              "boundary_board_y": 251,
+              "first_wet_row": 251,
+              "known_fraction": 0.9082,
+              "last_dry_row": 250,
+              "level_mm": 32.0,
+              "native_xy": [
+                471,
+                252
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 507,
+              "boundary_board_y": 251,
+              "first_wet_row": 251,
+              "known_fraction": 1.0,
+              "last_dry_row": 250,
+              "level_mm": 32.0,
+              "native_xy": [
+                506,
+                252
+              ],
+              "state": "line"
+            }
+          ],
+          "top_mm": 102.5,
+          "volume_ml": 32.0
+        }
+      ],
+      "marks": {
+        "run": {
+          "bits": [
+            {
+              "board_xy": [
+                267,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                266,
+                76
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                279,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                278,
+                76
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                291,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                290,
+                76
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                303,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                302,
+                76
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                315,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                314,
+                76
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                327,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                326,
+                76
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            }
+          ],
+          "value": 1
+        },
+        "stage": {
+          "bits": [
+            {
+              "board_xy": [
+                423,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                422,
+                76
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                435,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                434,
+                76
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                447,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                446,
+                76
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                459,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                458,
+                76
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                471,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                470,
+                76
+              ],
+              "observed": "unknown",
+              "rgb": [
+                43.0,
+                65.0,
+                73.0
+              ],
+              "supported_samples": 49
+            }
+          ],
+          "value": null
+        },
+        "tank": {
+          "bits": [
+            {
+              "board_xy": [
+                113,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                112,
+                76
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                125,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                124,
+                76
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                137,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                136,
+                76
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                149,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                148,
+                76
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                161,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                160,
+                76
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                173,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                172,
+                76
+              ],
+              "observed": "one",
+              "rgb": [
+                21.0,
+                43.0,
+                50.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                185,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                184,
+                76
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            }
+          ],
+          "value": 98
+        }
+      },
+      "openings": [
+        {
+          "board_xy": [
+            244,
+            288
+          ],
+          "id": "AB-inlet",
+          "kind": "water",
+          "left": "A",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            243,
+            289
+          ],
+          "observed": "water_open",
+          "rgb": [
+            69.0,
+            146.0,
+            220.0
+          ],
+          "right": "B",
+          "state": "water_open",
+          "supported_samples": 49
+        },
+        {
+          "board_xy": [
+            396,
+            288
+          ],
+          "id": "BC-inlet",
+          "kind": "water",
+          "left": "B",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            395,
+            289
+          ],
+          "observed": "water_open",
+          "rgb": [
+            69.0,
+            146.0,
+            220.0
+          ],
+          "right": "C",
+          "state": "water_open",
+          "supported_samples": 49
+        },
+        {
+          "board_xy": [
+            319,
+            122
+          ],
+          "id": "B-vent",
+          "kind": "vent",
+          "left": "B",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            318,
+            123
+          ],
+          "observed": "vent_open",
+          "rgb": [
+            231.0,
+            169.0,
+            77.0
+          ],
+          "right": "air",
+          "state": "vent_open",
+          "supported_samples": 49
+        },
+        {
+          "board_xy": [
+            470,
+            122
+          ],
+          "id": "C-vent",
+          "kind": "vent",
+          "left": "C",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            469,
+            123
+          ],
+          "observed": "vent_open",
+          "rgb": [
+            231.0,
+            169.0,
+            77.0
+          ],
+          "right": "air",
+          "state": "vent_open",
+          "supported_samples": 49
+        }
+      ],
+      "total_observed_ml": 128.0
+    },
+    {
+      "levels": [
+        {
+          "id": "A",
+          "level_mm": 46.0,
+          "state": "observed",
+          "three_station_read": [
+            {
+              "board_x": 133,
+              "boundary_board_y": 223,
+              "first_wet_row": 223,
+              "known_fraction": 1.0,
+              "last_dry_row": 222,
+              "level_mm": 46.0,
+              "native_xy": [
+                135,
+                222
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 168,
+              "boundary_board_y": 223,
+              "first_wet_row": 223,
+              "known_fraction": 1.0,
+              "last_dry_row": 222,
+              "level_mm": 46.0,
+              "native_xy": [
+                170,
+                222
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 203,
+              "boundary_board_y": 223,
+              "first_wet_row": 223,
+              "known_fraction": 1.0,
+              "last_dry_row": 222,
+              "level_mm": 46.0,
+              "native_xy": [
+                205,
+                222
+              ],
+              "state": "line"
+            }
+          ],
+          "top_mm": 102.5,
+          "volume_ml": 46.0
+        },
+        {
+          "id": "B",
+          "level_mm": 50.0,
+          "state": "observed",
+          "three_station_read": [
+            {
+              "board_x": 285,
+              "boundary_board_y": 215,
+              "first_wet_row": 215,
+              "known_fraction": 1.0,
+              "last_dry_row": 214,
+              "level_mm": 50.0,
+              "native_xy": [
+                287,
+                214
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 320,
+              "boundary_board_y": 215,
+              "first_wet_row": 215,
+              "known_fraction": 0.9082,
+              "last_dry_row": 214,
+              "level_mm": 50.0,
+              "native_xy": [
+                322,
+                214
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 355,
+              "boundary_board_y": 215,
+              "first_wet_row": 215,
+              "known_fraction": 1.0,
+              "last_dry_row": 214,
+              "level_mm": 50.0,
+              "native_xy": [
+                357,
+                214
+              ],
+              "state": "line"
+            }
+          ],
+          "top_mm": 102.5,
+          "volume_ml": 50.0
+        },
+        {
+          "id": "C",
+          "level_mm": 32.0,
+          "state": "observed",
+          "three_station_read": [
+            {
+              "board_x": 437,
+              "boundary_board_y": 251,
+              "first_wet_row": 251,
+              "known_fraction": 1.0,
+              "last_dry_row": 250,
+              "level_mm": 32.0,
+              "native_xy": [
+                439,
+                250
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 472,
+              "boundary_board_y": 251,
+              "first_wet_row": 251,
+              "known_fraction": 0.9082,
+              "last_dry_row": 250,
+              "level_mm": 32.0,
+              "native_xy": [
+                474,
+                250
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 507,
+              "boundary_board_y": 251,
+              "first_wet_row": 251,
+              "known_fraction": 1.0,
+              "last_dry_row": 250,
+              "level_mm": 32.0,
+              "native_xy": [
+                509,
+                250
+              ],
+              "state": "line"
+            }
+          ],
+          "top_mm": 102.5,
+          "volume_ml": 32.0
+        }
+      ],
+      "marks": {
+        "run": {
+          "bits": [
+            {
+              "board_xy": [
+                267,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                269,
+                74
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                279,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                281,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                291,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                293,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                216.0,
+                230.0,
+                220.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                303,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                305,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                315,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                317,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                327,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                329,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            }
+          ],
+          "value": 1
+        },
+        "stage": {
+          "bits": [
+            {
+              "board_xy": [
+                423,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                425,
+                74
+              ],
+              "observed": "one",
+              "rgb": [
+                21.0,
+                43.0,
+                50.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                435,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                437,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                447,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                449,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                459,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                461,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                471,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                473,
+                74
+              ],
+              "observed": "unknown",
+              "rgb": [
+                43.0,
+                65.0,
+                73.0
+              ],
+              "supported_samples": 49
+            }
+          ],
+          "value": null
+        },
+        "tank": {
+          "bits": [
+            {
+              "board_xy": [
+                113,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                115,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                125,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                127,
+                74
+              ],
+              "observed": "one",
+              "rgb": [
+                21.0,
+                43.0,
+                50.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                137,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                139,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                149,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                151,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                161,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                163,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                173,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                175,
+                74
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                185,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                187,
+                74
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            }
+          ],
+          "value": 98
+        }
+      },
+      "openings": [
+        {
+          "board_xy": [
+            244,
+            288
+          ],
+          "id": "AB-inlet",
+          "kind": "water",
+          "left": "A",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            246,
+            287
+          ],
+          "observed": "water_open",
+          "rgb": [
+            70.0,
+            147.0,
+            221.0
+          ],
+          "right": "B",
+          "state": "water_open",
+          "supported_samples": 49
+        },
+        {
+          "board_xy": [
+            396,
+            288
+          ],
+          "id": "BC-inlet",
+          "kind": "water",
+          "left": "B",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            398,
+            287
+          ],
+          "observed": "water_open",
+          "rgb": [
+            69.0,
+            146.0,
+            220.0
+          ],
+          "right": "C",
+          "state": "water_open",
+          "supported_samples": 49
+        },
+        {
+          "board_xy": [
+            319,
+            122
+          ],
+          "id": "B-vent",
+          "kind": "vent",
+          "left": "B",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            321,
+            121
+          ],
+          "observed": "vent_open",
+          "rgb": [
+            231.0,
+            169.0,
+            77.0
+          ],
+          "right": "air",
+          "state": "vent_open",
+          "supported_samples": 49
+        },
+        {
+          "board_xy": [
+            470,
+            122
+          ],
+          "id": "C-vent",
+          "kind": "vent",
+          "left": "C",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            472,
+            121
+          ],
+          "observed": "vent_open",
+          "rgb": [
+            231.0,
+            169.0,
+            77.0
+          ],
+          "right": "air",
+          "state": "vent_open",
+          "supported_samples": 49
+        }
+      ],
+      "total_observed_ml": 128.0
+    },
+    {
+      "levels": [
+        {
+          "id": "A",
+          "level_mm": 46.0,
+          "state": "observed",
+          "three_station_read": [
+            {
+              "board_x": 133,
+              "boundary_board_y": 223,
+              "first_wet_row": 223,
+              "known_fraction": 1.0,
+              "last_dry_row": 222,
+              "level_mm": 46.0,
+              "native_xy": [
+                131,
+                222
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 168,
+              "boundary_board_y": 223,
+              "first_wet_row": 223,
+              "known_fraction": 1.0,
+              "last_dry_row": 222,
+              "level_mm": 46.0,
+              "native_xy": [
+                166,
+                222
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 203,
+              "boundary_board_y": 223,
+              "first_wet_row": 223,
+              "known_fraction": 1.0,
+              "last_dry_row": 222,
+              "level_mm": 46.0,
+              "native_xy": [
+                201,
+                222
+              ],
+              "state": "line"
+            }
+          ],
+          "top_mm": 102.5,
+          "volume_ml": 46.0
+        },
+        {
+          "id": "B",
+          "level_mm": 32.0,
+          "state": "observed",
+          "three_station_read": [
+            {
+              "board_x": 285,
+              "boundary_board_y": 251,
+              "first_wet_row": 251,
+              "known_fraction": 1.0,
+              "last_dry_row": 250,
+              "level_mm": 32.0,
+              "native_xy": [
+                283,
+                250
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 320,
+              "boundary_board_y": 251,
+              "first_wet_row": 251,
+              "known_fraction": 0.9082,
+              "last_dry_row": 250,
+              "level_mm": 32.0,
+              "native_xy": [
+                318,
+                250
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 355,
+              "boundary_board_y": 251,
+              "first_wet_row": 251,
+              "known_fraction": 1.0,
+              "last_dry_row": 250,
+              "level_mm": 32.0,
+              "native_xy": [
+                353,
+                250
+              ],
+              "state": "line"
+            }
+          ],
+          "top_mm": 102.5,
+          "volume_ml": 32.0
+        },
+        {
+          "id": "C",
+          "level_mm": 50.0,
+          "state": "observed",
+          "three_station_read": [
+            {
+              "board_x": 437,
+              "boundary_board_y": 215,
+              "first_wet_row": 215,
+              "known_fraction": 1.0,
+              "last_dry_row": 214,
+              "level_mm": 50.0,
+              "native_xy": [
+                435,
+                214
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 472,
+              "boundary_board_y": 215,
+              "first_wet_row": 215,
+              "known_fraction": 0.9082,
+              "last_dry_row": 214,
+              "level_mm": 50.0,
+              "native_xy": [
+                470,
+                214
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 507,
+              "boundary_board_y": 215,
+              "first_wet_row": 215,
+              "known_fraction": 1.0,
+              "last_dry_row": 214,
+              "level_mm": 50.0,
+              "native_xy": [
+                505,
+                214
+              ],
+              "state": "line"
+            }
+          ],
+          "top_mm": 102.5,
+          "volume_ml": 50.0
+        }
+      ],
+      "marks": {
+        "run": {
+          "bits": [
+            {
+              "board_xy": [
+                267,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                265,
+                74
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                279,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                277,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                291,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                289,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                303,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                301,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                315,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                313,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                327,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                325,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            }
+          ],
+          "value": 1
+        },
+        "stage": {
+          "bits": [
+            {
+              "board_xy": [
+                423,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                421,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                216.0,
+                230.0,
+                220.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                435,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                433,
+                74
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                447,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                445,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                459,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                457,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                471,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                469,
+                74
+              ],
+              "observed": "unknown",
+              "rgb": [
+                43.0,
+                65.0,
+                73.0
+              ],
+              "supported_samples": 49
+            }
+          ],
+          "value": null
+        },
+        "tank": {
+          "bits": [
+            {
+              "board_xy": [
+                113,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                111,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                125,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                123,
+                74
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                137,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                135,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                149,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                147,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                161,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                159,
+                74
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                173,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                171,
+                74
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                185,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                183,
+                74
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            }
+          ],
+          "value": 98
+        }
+      },
+      "openings": [
+        {
+          "board_xy": [
+            244,
+            288
+          ],
+          "id": "AB-inlet",
+          "kind": "water",
+          "left": "A",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            242,
+            287
+          ],
+          "observed": "water_open",
+          "rgb": [
+            68.0,
+            145.0,
+            219.0
+          ],
+          "right": "B",
+          "state": "water_open",
+          "supported_samples": 49
+        },
+        {
+          "board_xy": [
+            396,
+            288
+          ],
+          "id": "BC-inlet",
+          "kind": "water",
+          "left": "B",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            394,
+            287
+          ],
+          "observed": "water_open",
+          "rgb": [
+            69.0,
+            146.0,
+            220.0
+          ],
+          "right": "C",
+          "state": "water_open",
+          "supported_samples": 49
+        },
+        {
+          "board_xy": [
+            319,
+            122
+          ],
+          "id": "B-vent",
+          "kind": "vent",
+          "left": "B",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            317,
+            121
+          ],
+          "observed": "vent_open",
+          "rgb": [
+            231.0,
+            169.0,
+            77.0
+          ],
+          "right": "air",
+          "state": "vent_open",
+          "supported_samples": 49
+        },
+        {
+          "board_xy": [
+            470,
+            122
+          ],
+          "id": "C-vent",
+          "kind": "vent",
+          "left": "C",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            468,
+            121
+          ],
+          "observed": "vent_open",
+          "rgb": [
+            230.0,
+            168.0,
+            76.0
+          ],
+          "right": "air",
+          "state": "vent_open",
+          "supported_samples": 49
+        }
+      ],
+      "total_observed_ml": 128.0
+    },
+    {
+      "levels": [
+        {
+          "id": "A",
+          "level_mm": 46.0,
+          "state": "observed",
+          "three_station_read": [
+            {
+              "board_x": 133,
+              "boundary_board_y": 223,
+              "first_wet_row": 223,
+              "known_fraction": 1.0,
+              "last_dry_row": 222,
+              "level_mm": 46.0,
+              "native_xy": [
+                134,
+                225
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 168,
+              "boundary_board_y": 223,
+              "first_wet_row": 223,
+              "known_fraction": 1.0,
+              "last_dry_row": 222,
+              "level_mm": 46.0,
+              "native_xy": [
+                169,
+                225
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 203,
+              "boundary_board_y": 223,
+              "first_wet_row": 223,
+              "known_fraction": 1.0,
+              "last_dry_row": 222,
+              "level_mm": 46.0,
+              "native_xy": [
+                204,
+                225
+              ],
+              "state": "line"
+            }
+          ],
+          "top_mm": 102.5,
+          "volume_ml": 46.0
+        },
+        {
+          "id": "B",
+          "level_mm": 32.0,
+          "state": "observed",
+          "three_station_read": [
+            {
+              "board_x": 285,
+              "boundary_board_y": 251,
+              "first_wet_row": 251,
+              "known_fraction": 1.0,
+              "last_dry_row": 250,
+              "level_mm": 32.0,
+              "native_xy": [
+                286,
+                253
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 320,
+              "boundary_board_y": 251,
+              "first_wet_row": 251,
+              "known_fraction": 0.9082,
+              "last_dry_row": 250,
+              "level_mm": 32.0,
+              "native_xy": [
+                321,
+                253
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 355,
+              "boundary_board_y": 251,
+              "first_wet_row": 251,
+              "known_fraction": 1.0,
+              "last_dry_row": 250,
+              "level_mm": 32.0,
+              "native_xy": [
+                356,
+                253
+              ],
+              "state": "line"
+            }
+          ],
+          "top_mm": 102.5,
+          "volume_ml": 32.0
+        },
+        {
+          "id": "C",
+          "level_mm": 50.0,
+          "state": "observed",
+          "three_station_read": [
+            {
+              "board_x": 437,
+              "boundary_board_y": 215,
+              "first_wet_row": 215,
+              "known_fraction": 1.0,
+              "last_dry_row": 214,
+              "level_mm": 50.0,
+              "native_xy": [
+                438,
+                217
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 472,
+              "boundary_board_y": 215,
+              "first_wet_row": 215,
+              "known_fraction": 0.9082,
+              "last_dry_row": 214,
+              "level_mm": 50.0,
+              "native_xy": [
+                473,
+                217
+              ],
+              "state": "line"
+            },
+            {
+              "board_x": 507,
+              "boundary_board_y": 215,
+              "first_wet_row": 215,
+              "known_fraction": 1.0,
+              "last_dry_row": 214,
+              "level_mm": 50.0,
+              "native_xy": [
+                508,
+                217
+              ],
+              "state": "line"
+            }
+          ],
+          "top_mm": 102.5,
+          "volume_ml": 50.0
+        }
+      ],
+      "marks": {
+        "run": {
+          "bits": [
+            {
+              "board_xy": [
+                267,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                268,
+                77
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                279,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                280,
+                77
+              ],
+              "observed": "zero",
+              "rgb": [
+                218.0,
+                232.0,
+                222.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                291,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                292,
+                77
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                303,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                304,
+                77
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                315,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                316,
+                77
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                327,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                328,
+                77
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            }
+          ],
+          "value": 1
+        },
+        "stage": {
+          "bits": [
+            {
+              "board_xy": [
+                423,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                424,
+                77
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                435,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                436,
+                77
+              ],
+              "observed": "one",
+              "rgb": [
+                23.0,
+                45.0,
+                52.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                447,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                448,
+                77
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                459,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                460,
+                77
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                471,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                472,
+                77
+              ],
+              "observed": "unknown",
+              "rgb": [
+                42.0,
+                64.0,
+                72.0
+              ],
+              "supported_samples": 49
+            }
+          ],
+          "value": null
+        },
+        "tank": {
+          "bits": [
+            {
+              "board_xy": [
+                113,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                114,
+                77
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                125,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                126,
+                77
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                137,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                138,
+                77
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                149,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                150,
+                77
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                161,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                162,
+                77
+              ],
+              "observed": "zero",
+              "rgb": [
+                217.0,
+                231.0,
+                221.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                173,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                174,
+                77
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            },
+            {
+              "board_xy": [
+                185,
+                75
+              ],
+              "measured_fraction": 1.0,
+              "native_xy": [
+                186,
+                77
+              ],
+              "observed": "one",
+              "rgb": [
+                22.0,
+                44.0,
+                51.0
+              ],
+              "supported_samples": 49
+            }
+          ],
+          "value": 98
+        }
+      },
+      "openings": [
+        {
+          "board_xy": [
+            244,
+            288
+          ],
+          "id": "AB-inlet",
+          "kind": "water",
+          "left": "A",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            245,
+            290
+          ],
+          "observed": "water_open",
+          "rgb": [
+            69.0,
+            146.0,
+            220.0
+          ],
+          "right": "B",
+          "state": "water_open",
+          "supported_samples": 49
+        },
+        {
+          "board_xy": [
+            396,
+            288
+          ],
+          "id": "BC-inlet",
+          "kind": "water",
+          "left": "B",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            397,
+            290
+          ],
+          "observed": "water_open",
+          "rgb": [
+            69.0,
+            146.0,
+            220.0
+          ],
+          "right": "C",
+          "state": "water_open",
+          "supported_samples": 49
+        },
+        {
+          "board_xy": [
+            319,
+            122
+          ],
+          "id": "B-vent",
+          "kind": "vent",
+          "left": "B",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            320,
+            124
+          ],
+          "observed": "vent_open",
+          "rgb": [
+            232.0,
+            170.0,
+            78.0
+          ],
+          "right": "air",
+          "state": "vent_open",
+          "supported_samples": 49
+        },
+        {
+          "board_xy": [
+            470,
+            122
+          ],
+          "id": "C-vent",
+          "kind": "vent",
+          "left": "C",
+          "measured_fraction": 1.0,
+          "native_xy": [
+            471,
+            124
+          ],
+          "observed": "vent_open",
+          "rgb": [
+            231.0,
+            169.0,
+            77.0
+          ],
+          "right": "air",
+          "state": "vent_open",
+          "supported_samples": 49
+        }
+      ],
+      "total_observed_ml": 128.0
+    }
+  ],
+  "pending_items": [],
+  "segments": [
+    {
+      "certifiable_intervals": [
+        [
+          0.0,
+          7.0
+        ]
+      ],
+      "certifiable_seconds": 7.0,
+      "chamber": "B",
+      "crossing_times_s": [],
+      "end_photo": "V226-原单-02-t07s-x12-换轭起点",
+      "end_sha256": "b885fcb89392531b8960684b9ac48f35aef1556a91219c5e04d083719b1f6c73",
+      "end_step": 1,
+      "hydraulic_intervals": [
+        [
+          0.0,
+          7.0
+        ]
+      ],
+      "hydraulic_seconds": 7.0,
+      "level_end_mm": 50.0,
+      "level_start_mm": 50.0,
+      "min_level_minus_throat_margin_mm": 1.0,
+      "segment": "S1",
+      "shape": "one-change",
+      "start_step": 0,
+      "strip_board_xy": [
+        259,
+        338
+      ],
+      "strip_dry_fraction": 1.0,
+      "strip_observed": "dry",
+      "strip_rgb": [
+        190.0,
+        205.0,
+        105.0
+      ],
+      "strip_verdict": "certified-dry",
+      "strip_wet_fraction": 0.0,
+      "t_end_s": 7.0,
+      "t_start_s": 0.0,
+      "throat_mm": 51.0,
+      "vent_handle_end_state": "vent_open",
+      "verdict_reason": "",
+      "x_mm": 12.0
+    },
+    {
+      "certifiable_intervals": [
+        [
+          0.0,
+          7.0
+        ]
+      ],
+      "certifiable_seconds": 7.0,
+      "chamber": "C",
+      "crossing_times_s": [],
+      "end_photo": "V226-原单-02-t07s-x12-换轭起点",
+      "end_sha256": "b885fcb89392531b8960684b9ac48f35aef1556a91219c5e04d083719b1f6c73",
+      "end_step": 1,
+      "hydraulic_intervals": [
+        [
+          0.0,
+          7.0
+        ]
+      ],
+      "hydraulic_seconds": 7.0,
+      "level_end_mm": 32.0,
+      "level_start_mm": 32.0,
+      "min_level_minus_throat_margin_mm": 7.0,
+      "segment": "S1",
+      "shape": "one-change",
+      "start_step": 0,
+      "strip_board_xy": [
+        449,
+        338
+      ],
+      "strip_dry_fraction": 1.0,
+      "strip_observed": "dry",
+      "strip_rgb": [
+        190.0,
+        205.0,
+        105.0
+      ],
+      "strip_verdict": "certified-dry",
+      "strip_wet_fraction": 0.0,
+      "t_end_s": 7.0,
+      "t_start_s": 0.0,
+      "throat_mm": 39.0,
+      "vent_handle_end_state": "vent_open",
+      "verdict_reason": "",
+      "x_mm": 12.0
+    },
+    {
+      "certifiable_intervals": [
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "certifiable_seconds": 7.0,
+      "chamber": "B",
+      "crossing_times_s": [],
+      "end_photo": "V226-原单-04-t16s-x00-末照",
+      "end_sha256": "01131bbddae219ce699d5d3fcc53ee1c3a77e03636dd91df045c907f1151e717",
+      "end_step": 3,
+      "hydraulic_intervals": [
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "hydraulic_seconds": 7.0,
+      "level_end_mm": 32.0,
+      "level_start_mm": 32.0,
+      "min_level_minus_throat_margin_mm": 7.0,
+      "segment": "S2",
+      "shape": "one-change",
+      "start_step": 2,
+      "strip_board_xy": [
+        259,
+        338
+      ],
+      "strip_dry_fraction": 1.0,
+      "strip_observed": "dry",
+      "strip_rgb": [
+        190.0,
+        205.0,
+        105.0
+      ],
+      "strip_verdict": "certified-dry",
+      "strip_wet_fraction": 0.0,
+      "t_end_s": 16.0,
+      "t_start_s": 9.0,
+      "throat_mm": 39.0,
+      "vent_handle_end_state": "vent_open",
+      "verdict_reason": "",
+      "x_mm": 0.0
+    },
+    {
+      "certifiable_intervals": [
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "certifiable_seconds": 7.0,
+      "chamber": "C",
+      "crossing_times_s": [],
+      "end_photo": "V226-原单-04-t16s-x00-末照",
+      "end_sha256": "01131bbddae219ce699d5d3fcc53ee1c3a77e03636dd91df045c907f1151e717",
+      "end_step": 3,
+      "hydraulic_intervals": [
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "hydraulic_seconds": 7.0,
+      "level_end_mm": 50.0,
+      "level_start_mm": 50.0,
+      "min_level_minus_throat_margin_mm": 1.0,
+      "segment": "S2",
+      "shape": "one-change",
+      "start_step": 2,
+      "strip_board_xy": [
+        449,
+        338
+      ],
+      "strip_dry_fraction": 1.0,
+      "strip_observed": "dry",
+      "strip_rgb": [
+        190.0,
+        205.0,
+        105.0
+      ],
+      "strip_verdict": "certified-dry",
+      "strip_wet_fraction": 0.0,
+      "t_end_s": 16.0,
+      "t_start_s": 9.0,
+      "throat_mm": 51.0,
+      "vent_handle_end_state": "vent_open",
+      "verdict_reason": "",
+      "x_mm": 0.0
+    }
+  ],
+  "statistics": {
+    "B_certifiable_seconds": 14.0,
+    "B_computed_seconds": 14.0,
+    "B_continuous_full_16": false,
+    "C_certifiable_seconds": 14.0,
+    "C_computed_seconds": 14.0,
+    "card_signed": true,
+    "chosen_adoption": "dual-chamber-ge-13",
+    "conflicts": 0,
+    "dual_each_at_least_13": true,
+    "joint_achievable": false,
+    "pending_segments": 0,
+    "photographed_triggers": 4,
+    "yoke_changes": 1
+  },
+  "timeline": [
+    {
+      "captured_at": "2026-12-02T08:00:00+00:00",
+      "level_states": {
+        "A": "observed",
+        "B": "observed",
+        "C": "observed"
+      },
+      "levels_mm": {
+        "A": 46.0,
+        "B": 50.0,
+        "C": 32.0
+      },
+      "name": "V226-原单-01-t00s-x12-锁轭",
+      "opening_states": {
+        "AB-inlet": "water_open",
+        "B-vent": "vent_open",
+        "BC-inlet": "water_open",
+        "C-vent": "vent_open"
+      },
+      "original_sha256": "9ccb68177300caa7b0dd5684632848305d684802db38aba85b747dc20f93e9af",
+      "shift": 1,
+      "step": 0,
+      "strips": {
+        "B": {
+          "dry_fraction": 1.0,
+          "observed": "dry",
+          "rgb": [
+            189.0,
+            204.0,
+            104.0
+          ],
+          "supported_fraction": 1.0,
+          "wet_fraction": 0.0
+        },
+        "C": {
+          "dry_fraction": 1.0,
+          "observed": "dry",
+          "rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "supported_fraction": 1.0,
+          "wet_fraction": 0.0
+        }
+      },
+      "t_s": 0.0,
+      "total_ml": 128.0,
+      "workpiece": 226,
+      "yoke": {
+        "median_rgb": [
+          211.0,
+          72.0,
+          159.0
+        ],
+        "observed": "engraved",
+        "purple_samples": 87,
+        "supported_fraction": 1.0,
+        "tip_board_x": 355.0,
+        "x_mm": 12.0,
+        "x_mm_raw": 12.0
+      }
+    },
+    {
+      "captured_at": "2026-12-02T08:00:07+00:00",
+      "level_states": {
+        "A": "observed",
+        "B": "observed",
+        "C": "observed"
+      },
+      "levels_mm": {
+        "A": 46.0,
+        "B": 50.0,
+        "C": 32.0
+      },
+      "name": "V226-原单-02-t07s-x12-换轭起点",
+      "opening_states": {
+        "AB-inlet": "water_open",
+        "B-vent": "vent_open",
+        "BC-inlet": "water_open",
+        "C-vent": "vent_open"
+      },
+      "original_sha256": "b885fcb89392531b8960684b9ac48f35aef1556a91219c5e04d083719b1f6c73",
+      "shift": 1,
+      "step": 1,
+      "strips": {
+        "B": {
+          "dry_fraction": 1.0,
+          "observed": "dry",
+          "rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "supported_fraction": 1.0,
+          "wet_fraction": 0.0
+        },
+        "C": {
+          "dry_fraction": 1.0,
+          "observed": "dry",
+          "rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "supported_fraction": 1.0,
+          "wet_fraction": 0.0
+        }
+      },
+      "t_s": 7.0,
+      "total_ml": 128.0,
+      "workpiece": 226,
+      "yoke": {
+        "median_rgb": [
+          211.0,
+          72.0,
+          159.0
+        ],
+        "observed": "engraved",
+        "purple_samples": 87,
+        "supported_fraction": 1.0,
+        "tip_board_x": 355.0,
+        "x_mm": 12.0,
+        "x_mm_raw": 12.0
+      }
+    },
+    {
+      "captured_at": "2026-12-02T08:00:09+00:00",
+      "level_states": {
+        "A": "observed",
+        "B": "observed",
+        "C": "observed"
+      },
+      "levels_mm": {
+        "A": 46.0,
+        "B": 32.0,
+        "C": 50.0
+      },
+      "name": "V226-原单-03-t09s-x00-锁回",
+      "opening_states": {
+        "AB-inlet": "water_open",
+        "B-vent": "vent_open",
+        "BC-inlet": "water_open",
+        "C-vent": "vent_open"
+      },
+      "original_sha256": "b596c191610a716e5921c8df4936f8bcf0d0b15a1bbcd99a6d153a6a76974713",
+      "shift": 1,
+      "step": 2,
+      "strips": {
+        "B": {
+          "dry_fraction": 1.0,
+          "observed": "dry",
+          "rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "supported_fraction": 1.0,
+          "wet_fraction": 0.0
+        },
+        "C": {
+          "dry_fraction": 1.0,
+          "observed": "dry",
+          "rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "supported_fraction": 1.0,
+          "wet_fraction": 0.0
+        }
+      },
+      "t_s": 9.0,
+      "total_ml": 128.0,
+      "workpiece": 226,
+      "yoke": {
+        "median_rgb": [
+          211.0,
+          72.0,
+          159.0
+        ],
+        "observed": "engraved",
+        "purple_samples": 87,
+        "supported_fraction": 1.0,
+        "tip_board_x": 307.0,
+        "x_mm": 0.0,
+        "x_mm_raw": 0.0
+      }
+    },
+    {
+      "captured_at": "2026-12-02T08:00:16+00:00",
+      "level_states": {
+        "A": "observed",
+        "B": "observed",
+        "C": "observed"
+      },
+      "levels_mm": {
+        "A": 46.0,
+        "B": 32.0,
+        "C": 50.0
+      },
+      "name": "V226-原单-04-t16s-x00-末照",
+      "opening_states": {
+        "AB-inlet": "water_open",
+        "B-vent": "vent_open",
+        "BC-inlet": "water_open",
+        "C-vent": "vent_open"
+      },
+      "original_sha256": "01131bbddae219ce699d5d3fcc53ee1c3a77e03636dd91df045c907f1151e717",
+      "shift": 1,
+      "step": 3,
+      "strips": {
+        "B": {
+          "dry_fraction": 1.0,
+          "observed": "dry",
+          "rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "supported_fraction": 1.0,
+          "wet_fraction": 0.0
+        },
+        "C": {
+          "dry_fraction": 1.0,
+          "observed": "dry",
+          "rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "supported_fraction": 1.0,
+          "wet_fraction": 0.0
+        }
+      },
+      "t_s": 16.0,
+      "total_ml": 128.0,
+      "workpiece": 226,
+      "yoke": {
+        "median_rgb": [
+          211.0,
+          72.0,
+          159.0
+        ],
+        "observed": "engraved",
+        "purple_samples": 87,
+        "supported_fraction": 1.0,
+        "tip_board_x": 307.0,
+        "x_mm": 0.0,
+        "x_mm_raw": 0.0
+      }
+    }
+  ],
+  "title": "V226 共用轭排气交接卡 · Build a shared-yoke exhaust handover card",
+  "vent_card": {
+    "adoption": {
+      "B_continuous": {
+        "B_certifiable_s": 14.0,
+        "B_computed_s": 14.0,
+        "continuous_full_run": false,
+        "gap_intervals": [
+          [
+            7.0,
+            9.0
+          ]
+        ],
+        "missing_seconds": 2.0,
+        "note": "只有当一条可签证区间覆盖整个触发跨度 [t0,t1] 时，B 才算全程连续。",
+        "required_span_s": 16.0
+      },
+      "alternative_arrangements": [
+        {
+          "B_full_16": false,
+          "B_hydraulic_s": 7.778,
+          "C_hydraulic_s": 16.0,
+          "arrangement": "fixed-yoke x=0 mm (no change)",
+          "dual_ge_13": false,
+          "shape": "fixed",
+          "x_mm": 0.0
+        },
+        {
+          "B_full_16": false,
+          "B_hydraulic_s": 8.444,
+          "C_hydraulic_s": 8.444,
+          "arrangement": "fixed-yoke x=6 mm (no change)",
+          "dual_ge_13": false,
+          "shape": "fixed",
+          "x_mm": 6.0
+        },
+        {
+          "B_full_16": true,
+          "B_hydraulic_s": 16.0,
+          "C_hydraulic_s": 7.778,
+          "arrangement": "fixed-yoke x=12 mm (no change)",
+          "dual_ge_13": false,
+          "shape": "fixed",
+          "x_mm": 12.0
+        },
+        {
+          "B_full_16": false,
+          "B_hydraulic_s": 8.444,
+          "C_hydraulic_s": 8.444,
+          "arrangement": "fixed-yoke best balanced x=6 mm",
+          "dual_ge_13": false,
+          "shape": "fixed-scan",
+          "x_mm": 6.0
+        },
+        {
+          "B_full_16": false,
+          "B_hydraulic_s": 14.0,
+          "C_hydraulic_s": 14.0,
+          "arrangement": "one-change at the observed trigger bracket, joint x1/x2 scan",
+          "dual_ge_13": true,
+          "note": "换位的两秒内两路都中断，因此该安排下 B 不可能覆盖完整 16 s。",
+          "shape": "one-change-scan",
+          "x1_mm": 11.25,
+          "x2_mm": 0.0
+        }
+      ],
+      "chosen_reason": "同一次实拍安排（原单四个触发时刻 0, 7, 9, 16 s、同一根轭 第一段 x=12mm 保持到 7s，[7,9]s 换轭 12→0mm（2s），第二段 x=0mm 到 16s）下，B 可签证 14s、C 可签证 14s，两路各自累计均≥13s，满足双腔排气演示；该安排就是已拍到的真实执行，不把两路各自的最优时段相加。",
+      "chosen_use": "dual-chamber-ge-13",
+      "conflict_explained": "B 全程 16s 连续要求全程不换轭且固定 x>11；此时 C 喉=51-x<40，C 在水位升到喉高后即失效，最多约 7.9s；而双腔各≥13s 只能靠 [7,9] 两秒换轭把 x 从 12 换到 0，让 B 在高水位段用高喉、C 在高水位段用高喉。两个用途不可能由同一次真实安排同时交付。",
+      "dual": {
+        "B_certifiable_s": 14.0,
+        "B_computed_s": 14.0,
+        "B_intervals": [
+          [
+            0.0,
+            7.0
+          ],
+          [
+            9.0,
+            16.0
+          ]
+        ],
+        "C_certifiable_s": 14.0,
+        "C_computed_s": 14.0,
+        "C_intervals": [
+          [
+            0.0,
+            7.0
+          ],
+          [
+            9.0,
+            16.0
+          ]
+        ],
+        "feasible": true,
+        "threshold_s": 13.0
+      },
+      "jointly_achievable_in_one_arrangement": false,
+      "requested_uses": [
+        "dual-chamber-each-ge-13",
+        "B-continuous-full-16"
+      ],
+      "sacrificed_use": {
+        "achieved_on_this_arrangement": false,
+        "counterfactual": "若改做 B 全程连续，必须固定轭 x∈(11,12]（如 x=12，B 喉 51mm 压住 B 最高 50mm），那是另一次不换位的真实执行；同安排下 C 喉仅 39mm，C 只能保证约 7.778s（t≈7.78s 越过喉高），凑不齐 C≥13s 的双腔承诺。",
+        "missing_intervals": [
+          {
+            "circuit": "B",
+            "interval": [
+              7.0,
+              9.0
+            ],
+            "reason": "唯一一次换轭从 t=7s 触发开换到 t=9s 锁回 x=0，正好两秒，期间两路都中断",
+            "seconds": 2.0
+          }
+        ],
+        "missing_seconds": 2.0,
+        "title": "B 路整个 16 秒不停的连续校对",
+        "use": "B-continuous-16"
+      }
+    },
+    "change_seconds": 2.0,
+    "circuits": {
+      "B": {
+        "certifiable_intervals": [
+          [
+            0.0,
+            7.0
+          ],
+          [
+            9.0,
+            16.0
+          ]
+        ],
+        "certifiable_seconds": 14.0,
+        "computed_intervals": [
+          [
+            0.0,
+            7.0
+          ],
+          [
+            9.0,
+            16.0
+          ]
+        ],
+        "computed_seconds": 14.0,
+        "pending_segments": [],
+        "withheld_segments": []
+      },
+      "C": {
+        "certifiable_intervals": [
+          [
+            0.0,
+            7.0
+          ],
+          [
+            9.0,
+            16.0
+          ]
+        ],
+        "certifiable_seconds": 14.0,
+        "computed_intervals": [
+          [
+            0.0,
+            7.0
+          ],
+          [
+            9.0,
+            16.0
+          ]
+        ],
+        "computed_seconds": 14.0,
+        "pending_segments": [],
+        "withheld_segments": []
+      }
+    },
+    "geometry": {
+      "layout": {
+        "cells": [
+          {
+            "area_mm2": 1000.0,
+            "baseline": 315,
+            "ceiling": 110,
+            "depth_mm": 20.0,
+            "id": "A",
+            "left": 110,
+            "right": 226,
+            "stations": [
+              133,
+              168,
+              203
+            ],
+            "width_mm": 50.0
+          },
+          {
+            "area_mm2": 1000.0,
+            "baseline": 315,
+            "ceiling": 110,
+            "depth_mm": 20.0,
+            "id": "B",
+            "left": 262,
+            "right": 378,
+            "stations": [
+              285,
+              320,
+              355
+            ],
+            "width_mm": 50.0
+          },
+          {
+            "area_mm2": 1000.0,
+            "baseline": 315,
+            "ceiling": 110,
+            "depth_mm": 20.0,
+            "id": "C",
+            "left": 414,
+            "right": 530,
+            "stations": [
+              437,
+              472,
+              507
+            ],
+            "width_mm": 50.0
+          }
+        ],
+        "floor_y": 315,
+        "ports": [
+          {
+            "board_xy": [
+              244,
+              288
+            ],
+            "id": "AB-inlet",
+            "kind": "water",
+            "left": "A",
+            "right": "B"
+          },
+          {
+            "board_xy": [
+              396,
+              288
+            ],
+            "id": "BC-inlet",
+            "kind": "water",
+            "left": "B",
+            "right": "C"
+          },
+          {
+            "board_xy": [
+              319,
+              122
+            ],
+            "id": "B-vent",
+            "kind": "vent",
+            "left": "B",
+            "right": "air"
+          },
+          {
+            "board_xy": [
+              470,
+              122
+            ],
+            "id": "C-vent",
+            "kind": "vent",
+            "left": "C",
+            "right": "air"
+          }
+        ]
+      },
+      "ref_span_mm": 270.0,
+      "strip_palette": {
+        "channel_tolerance": 10,
+        "dry": [
+          190,
+          205,
+          105
+        ],
+        "wet": [
+          196,
+          58,
+          94
+        ]
+      },
+      "strip_sites": {
+        "B": [
+          259,
+          338
+        ],
+        "C": [
+          449,
+          338
+        ]
+      },
+      "yoke": {
+        "color": [
+          211,
+          72,
+          159
+        ],
+        "max_mm": 12.0,
+        "origin_x": 307,
+        "px_per_mm": 4.0,
+        "row": 337,
+        "throat_B_formula": "39+x",
+        "throat_C_formula": "51-x"
+      }
+    },
+    "level_tolerance_mm": 1.0,
+    "moments_s": [
+      0.0,
+      7.0,
+      9.0,
+      16.0
+    ],
+    "pending": [],
+    "schedule": {
+      "change": {
+        "end_name": "V226-原单-03-t09s-x00-锁回",
+        "end_sha256": "b596c191610a716e5921c8df4936f8bcf0d0b15a1bbcd99a6d153a6a76974713",
+        "end_step": 2,
+        "seconds": 2.0,
+        "start_name": "V226-原单-02-t07s-x12-换轭起点",
+        "start_sha256": "b885fcb89392531b8960684b9ac48f35aef1556a91219c5e04d083719b1f6c73",
+        "start_step": 1,
+        "t_end": 9.0,
+        "t_start": 7.0,
+        "x_from": 12.0,
+        "x_to": 0.0
+      },
+      "change_seconds": 2.0,
+      "faults": [],
+      "segments": [
+        {
+          "change_side": "before-change",
+          "end_index": 1,
+          "id": "S1",
+          "start_index": 0,
+          "t_end": 7.0,
+          "t_start": 0.0,
+          "throat_B_mm": 51.0,
+          "throat_C_mm": 39.0,
+          "x_mm": 12.0
+        },
+        {
+          "change_side": "after-change",
+          "end_index": 3,
+          "id": "S2",
+          "start_index": 2,
+          "t_end": 16.0,
+          "t_start": 9.0,
+          "throat_B_mm": 39.0,
+          "throat_C_mm": 51.0,
+          "x_mm": 0.0
+        }
+      ],
+      "shape": "one-change"
+    },
+    "schema": "hydraulicog-vent-handover-card-v1",
+    "segments": [
+      {
+        "certifiable_intervals": [
+          [
+            0.0,
+            7.0
+          ]
+        ],
+        "certifiable_seconds": 7.0,
+        "chamber": "B",
+        "crossing_times_s": [],
+        "end_photo": "V226-原单-02-t07s-x12-换轭起点",
+        "end_sha256": "b885fcb89392531b8960684b9ac48f35aef1556a91219c5e04d083719b1f6c73",
+        "end_step": 1,
+        "hydraulic_intervals": [
+          [
+            0.0,
+            7.0
+          ]
+        ],
+        "hydraulic_seconds": 7.0,
+        "level_end_mm": 50.0,
+        "level_start_mm": 50.0,
+        "min_level_minus_throat_margin_mm": 1.0,
+        "segment": "S1",
+        "shape": "one-change",
+        "start_step": 0,
+        "strip_board_xy": [
+          259,
+          338
+        ],
+        "strip_dry_fraction": 1.0,
+        "strip_observed": "dry",
+        "strip_rgb": [
+          190.0,
+          205.0,
+          105.0
+        ],
+        "strip_verdict": "certified-dry",
+        "strip_wet_fraction": 0.0,
+        "t_end_s": 7.0,
+        "t_start_s": 0.0,
+        "throat_mm": 51.0,
+        "vent_handle_end_state": "vent_open",
+        "verdict_reason": "",
+        "x_mm": 12.0
+      },
+      {
+        "certifiable_intervals": [
+          [
+            0.0,
+            7.0
+          ]
+        ],
+        "certifiable_seconds": 7.0,
+        "chamber": "C",
+        "crossing_times_s": [],
+        "end_photo": "V226-原单-02-t07s-x12-换轭起点",
+        "end_sha256": "b885fcb89392531b8960684b9ac48f35aef1556a91219c5e04d083719b1f6c73",
+        "end_step": 1,
+        "hydraulic_intervals": [
+          [
+            0.0,
+            7.0
+          ]
+        ],
+        "hydraulic_seconds": 7.0,
+        "level_end_mm": 32.0,
+        "level_start_mm": 32.0,
+        "min_level_minus_throat_margin_mm": 7.0,
+        "segment": "S1",
+        "shape": "one-change",
+        "start_step": 0,
+        "strip_board_xy": [
+          449,
+          338
+        ],
+        "strip_dry_fraction": 1.0,
+        "strip_observed": "dry",
+        "strip_rgb": [
+          190.0,
+          205.0,
+          105.0
+        ],
+        "strip_verdict": "certified-dry",
+        "strip_wet_fraction": 0.0,
+        "t_end_s": 7.0,
+        "t_start_s": 0.0,
+        "throat_mm": 39.0,
+        "vent_handle_end_state": "vent_open",
+        "verdict_reason": "",
+        "x_mm": 12.0
+      },
+      {
+        "certifiable_intervals": [
+          [
+            9.0,
+            16.0
+          ]
+        ],
+        "certifiable_seconds": 7.0,
+        "chamber": "B",
+        "crossing_times_s": [],
+        "end_photo": "V226-原单-04-t16s-x00-末照",
+        "end_sha256": "01131bbddae219ce699d5d3fcc53ee1c3a77e03636dd91df045c907f1151e717",
+        "end_step": 3,
+        "hydraulic_intervals": [
+          [
+            9.0,
+            16.0
+          ]
+        ],
+        "hydraulic_seconds": 7.0,
+        "level_end_mm": 32.0,
+        "level_start_mm": 32.0,
+        "min_level_minus_throat_margin_mm": 7.0,
+        "segment": "S2",
+        "shape": "one-change",
+        "start_step": 2,
+        "strip_board_xy": [
+          259,
+          338
+        ],
+        "strip_dry_fraction": 1.0,
+        "strip_observed": "dry",
+        "strip_rgb": [
+          190.0,
+          205.0,
+          105.0
+        ],
+        "strip_verdict": "certified-dry",
+        "strip_wet_fraction": 0.0,
+        "t_end_s": 16.0,
+        "t_start_s": 9.0,
+        "throat_mm": 39.0,
+        "vent_handle_end_state": "vent_open",
+        "verdict_reason": "",
+        "x_mm": 0.0
+      },
+      {
+        "certifiable_intervals": [
+          [
+            9.0,
+            16.0
+          ]
+        ],
+        "certifiable_seconds": 7.0,
+        "chamber": "C",
+        "crossing_times_s": [],
+        "end_photo": "V226-原单-04-t16s-x00-末照",
+        "end_sha256": "01131bbddae219ce699d5d3fcc53ee1c3a77e03636dd91df045c907f1151e717",
+        "end_step": 3,
+        "hydraulic_intervals": [
+          [
+            9.0,
+            16.0
+          ]
+        ],
+        "hydraulic_seconds": 7.0,
+        "level_end_mm": 50.0,
+        "level_start_mm": 50.0,
+        "min_level_minus_throat_margin_mm": 1.0,
+        "segment": "S2",
+        "shape": "one-change",
+        "start_step": 2,
+        "strip_board_xy": [
+          449,
+          338
+        ],
+        "strip_dry_fraction": 1.0,
+        "strip_observed": "dry",
+        "strip_rgb": [
+          190.0,
+          205.0,
+          105.0
+        ],
+        "strip_verdict": "certified-dry",
+        "strip_wet_fraction": 0.0,
+        "t_end_s": 16.0,
+        "t_start_s": 9.0,
+        "throat_mm": 51.0,
+        "vent_handle_end_state": "vent_open",
+        "verdict_reason": "",
+        "x_mm": 0.0
+      }
+    ],
+    "shift": 1,
+    "source": "hydraulicog-vent-handover-226-v1",
+    "steps": [
+      {
+        "captured_at": "2026-12-02T08:00:00+00:00",
+        "level_states": {
+          "A": "observed",
+          "B": "observed",
+          "C": "observed"
+        },
+        "levels_mm": {
+          "A": 46.0,
+          "B": 50.0,
+          "C": 32.0
+        },
+        "name": "V226-原单-01-t00s-x12-锁轭",
+        "opening_states": {
+          "AB-inlet": "water_open",
+          "B-vent": "vent_open",
+          "BC-inlet": "water_open",
+          "C-vent": "vent_open"
+        },
+        "original_sha256": "9ccb68177300caa7b0dd5684632848305d684802db38aba85b747dc20f93e9af",
+        "shift": 1,
+        "step": 0,
+        "strips": {
+          "B": {
+            "dry_fraction": 1.0,
+            "observed": "dry",
+            "rgb": [
+              189.0,
+              204.0,
+              104.0
+            ],
+            "supported_fraction": 1.0,
+            "wet_fraction": 0.0
+          },
+          "C": {
+            "dry_fraction": 1.0,
+            "observed": "dry",
+            "rgb": [
+              190.0,
+              205.0,
+              105.0
+            ],
+            "supported_fraction": 1.0,
+            "wet_fraction": 0.0
+          }
+        },
+        "t_s": 0.0,
+        "total_ml": 128.0,
+        "workpiece": 226,
+        "yoke": {
+          "median_rgb": [
+            211.0,
+            72.0,
+            159.0
+          ],
+          "observed": "engraved",
+          "purple_samples": 87,
+          "supported_fraction": 1.0,
+          "tip_board_x": 355.0,
+          "x_mm": 12.0,
+          "x_mm_raw": 12.0
+        }
+      },
+      {
+        "captured_at": "2026-12-02T08:00:07+00:00",
+        "level_states": {
+          "A": "observed",
+          "B": "observed",
+          "C": "observed"
+        },
+        "levels_mm": {
+          "A": 46.0,
+          "B": 50.0,
+          "C": 32.0
+        },
+        "name": "V226-原单-02-t07s-x12-换轭起点",
+        "opening_states": {
+          "AB-inlet": "water_open",
+          "B-vent": "vent_open",
+          "BC-inlet": "water_open",
+          "C-vent": "vent_open"
+        },
+        "original_sha256": "b885fcb89392531b8960684b9ac48f35aef1556a91219c5e04d083719b1f6c73",
+        "shift": 1,
+        "step": 1,
+        "strips": {
+          "B": {
+            "dry_fraction": 1.0,
+            "observed": "dry",
+            "rgb": [
+              190.0,
+              205.0,
+              105.0
+            ],
+            "supported_fraction": 1.0,
+            "wet_fraction": 0.0
+          },
+          "C": {
+            "dry_fraction": 1.0,
+            "observed": "dry",
+            "rgb": [
+              190.0,
+              205.0,
+              105.0
+            ],
+            "supported_fraction": 1.0,
+            "wet_fraction": 0.0
+          }
+        },
+        "t_s": 7.0,
+        "total_ml": 128.0,
+        "workpiece": 226,
+        "yoke": {
+          "median_rgb": [
+            211.0,
+            72.0,
+            159.0
+          ],
+          "observed": "engraved",
+          "purple_samples": 87,
+          "supported_fraction": 1.0,
+          "tip_board_x": 355.0,
+          "x_mm": 12.0,
+          "x_mm_raw": 12.0
+        }
+      },
+      {
+        "captured_at": "2026-12-02T08:00:09+00:00",
+        "level_states": {
+          "A": "observed",
+          "B": "observed",
+          "C": "observed"
+        },
+        "levels_mm": {
+          "A": 46.0,
+          "B": 32.0,
+          "C": 50.0
+        },
+        "name": "V226-原单-03-t09s-x00-锁回",
+        "opening_states": {
+          "AB-inlet": "water_open",
+          "B-vent": "vent_open",
+          "BC-inlet": "water_open",
+          "C-vent": "vent_open"
+        },
+        "original_sha256": "b596c191610a716e5921c8df4936f8bcf0d0b15a1bbcd99a6d153a6a76974713",
+        "shift": 1,
+        "step": 2,
+        "strips": {
+          "B": {
+            "dry_fraction": 1.0,
+            "observed": "dry",
+            "rgb": [
+              190.0,
+              205.0,
+              105.0
+            ],
+            "supported_fraction": 1.0,
+            "wet_fraction": 0.0
+          },
+          "C": {
+            "dry_fraction": 1.0,
+            "observed": "dry",
+            "rgb": [
+              190.0,
+              205.0,
+              105.0
+            ],
+            "supported_fraction": 1.0,
+            "wet_fraction": 0.0
+          }
+        },
+        "t_s": 9.0,
+        "total_ml": 128.0,
+        "workpiece": 226,
+        "yoke": {
+          "median_rgb": [
+            211.0,
+            72.0,
+            159.0
+          ],
+          "observed": "engraved",
+          "purple_samples": 87,
+          "supported_fraction": 1.0,
+          "tip_board_x": 307.0,
+          "x_mm": 0.0,
+          "x_mm_raw": 0.0
+        }
+      },
+      {
+        "captured_at": "2026-12-02T08:00:16+00:00",
+        "level_states": {
+          "A": "observed",
+          "B": "observed",
+          "C": "observed"
+        },
+        "levels_mm": {
+          "A": 46.0,
+          "B": 32.0,
+          "C": 50.0
+        },
+        "name": "V226-原单-04-t16s-x00-末照",
+        "opening_states": {
+          "AB-inlet": "water_open",
+          "B-vent": "vent_open",
+          "BC-inlet": "water_open",
+          "C-vent": "vent_open"
+        },
+        "original_sha256": "01131bbddae219ce699d5d3fcc53ee1c3a77e03636dd91df045c907f1151e717",
+        "shift": 1,
+        "step": 3,
+        "strips": {
+          "B": {
+            "dry_fraction": 1.0,
+            "observed": "dry",
+            "rgb": [
+              190.0,
+              205.0,
+              105.0
+            ],
+            "supported_fraction": 1.0,
+            "wet_fraction": 0.0
+          },
+          "C": {
+            "dry_fraction": 1.0,
+            "observed": "dry",
+            "rgb": [
+              190.0,
+              205.0,
+              105.0
+            ],
+            "supported_fraction": 1.0,
+            "wet_fraction": 0.0
+          }
+        },
+        "t_s": 16.0,
+        "total_ml": 128.0,
+        "workpiece": 226,
+        "yoke": {
+          "median_rgb": [
+            211.0,
+            72.0,
+            159.0
+          ],
+          "observed": "engraved",
+          "purple_samples": 87,
+          "supported_fraction": 1.0,
+          "tip_board_x": 307.0,
+          "x_mm": 0.0,
+          "x_mm_raw": 0.0
+        }
+      }
+    ],
+    "title": "V226 共用轭双腔排气交接卡",
+    "workpiece": 226,
+    "yoke_tolerance_mm": 0.75
+  },
+  "yoke_schedule": {
+    "change": {
+      "end_name": "V226-原单-03-t09s-x00-锁回",
+      "end_sha256": "b596c191610a716e5921c8df4936f8bcf0d0b15a1bbcd99a6d153a6a76974713",
+      "end_step": 2,
+      "seconds": 2.0,
+      "start_name": "V226-原单-02-t07s-x12-换轭起点",
+      "start_sha256": "b885fcb89392531b8960684b9ac48f35aef1556a91219c5e04d083719b1f6c73",
+      "start_step": 1,
+      "t_end": 9.0,
+      "t_start": 7.0,
+      "x_from": 12.0,
+      "x_to": 0.0
+    },
+    "change_seconds": 2.0,
+    "faults": [],
+    "segments": [
+      {
+        "change_side": "before-change",
+        "end_index": 1,
+        "id": "S1",
+        "start_index": 0,
+        "t_end": 7.0,
+        "t_start": 0.0,
+        "throat_B_mm": 51.0,
+        "throat_C_mm": 39.0,
+        "x_mm": 12.0
+      },
+      {
+        "change_side": "after-change",
+        "end_index": 3,
+        "id": "S2",
+        "start_index": 2,
+        "t_end": 16.0,
+        "t_start": 9.0,
+        "throat_B_mm": 39.0,
+        "throat_C_mm": 51.0,
+        "x_mm": 0.0
+      }
+    ],
+    "shape": "one-change"
+  }
+}

@@ -10,6 +10,8 @@ const labels = {
   second_shift_x:"Second photo horizontal shift (px)", second_shift_y:"Second photo vertical shift (px)",
   overlap_difference:"Overlap light difference", dark_limit:"Maximum groove light",
   datum_span_mm:"Datum span (mm)", level_tolerance_mm:"Allowed repeat difference (mm)",
+  yoke_tolerance_mm:"Yoke same-lock tolerance (mm)", strip_channel_tolerance:"Strip channel tolerance",
+  change_seconds:"Yoke change duration (s)", time_tolerance_s:"Trigger time tolerance (s)",
   station_tolerance_mm:"Waterline spread across strips (mm)", native_snapshot_evidence:"Detailed native observations",
   ruler_tick_step_mm:"Marked ruler interval (mm)",
   hole_floor:"Opening light floor", pressure_dark:"Dark contact code", min_contact_px:"Minimum contact (px)",
@@ -305,6 +307,8 @@ function updateFields() {
     "window-ledger":"Read the photographed mechanical indicators beside the partitions.",
     "fill-card":"Select the remaining trial steps to create a saved operating card.",
     "fill-return":"Select the original card and the remaining independently photographed checkpoints.",
+    "vent-handover":"Select the four same-trip trigger photographs (t=0,7,9,16) to build the shared-yoke exhaust handover card.",
+    "vent-return":"Choose the saved V226 vent card and tick the four independent field-return photographs of one set.",
     "tracer-history":"Select separate exposure steps from the isolated dye trial.",
   }[operation()] || instructions[tool.drawing];
   element("parameter-fields").replaceChildren(...Object.entries(tool.defaults).map(([field, value]) => configureField(field,value)));
@@ -327,8 +331,9 @@ function updateFields() {
     extra.replaceChildren(label);
   } else if (tool.maximum > 2) {
     const listing = make("div", undefined, "check-list");
+    const isReturnReceipt = operation() === "fill-return" || operation() === "vent-return";
     for (const item of others) {
-      if (operation() === "fill-return" && !["return","unrecorded"].includes(item.measurement.specimen_kind)) continue;
+      if (isReturnReceipt && !["return","unrecorded"].includes(item.measurement.specimen_kind)) continue;
       const label = make("label", item.measurement.name, "check");
       const check = make("input");
       check.value = item.id;
@@ -338,13 +343,17 @@ function updateFields() {
       listing.append(label);
     }
     extra.replaceChildren(make("p","Additional photographs"), listing);
-    if (operation() === "fill-return") {
-      const label = make("label","Saved operating card");
+    if (isReturnReceipt) {
+      const isVent = operation() === "vent-return";
+      const label = make("label", isVent ? "Saved V226 vent handover card" : "Saved operating card");
       const pick = make("select");
       pick.id = "saved-operating-card";
-      pick.append(option("","Choose a complete card"), ...state.results
-        .filter(entry => entry.operation === "fill-card" && entry.report?.card)
-        .map(entry => option(entry.id, entry.report.card.title)));
+      const sourceOp = isVent ? "vent-handover" : "fill-card";
+      const cardKey = isVent ? "vent_card" : "card";
+      pick.append(option("", isVent ? "Choose a complete vent handover card" : "Choose a complete card"),
+        ...state.results
+          .filter(entry => entry.operation === sourceOp && entry.report?.[cardKey])
+          .map(entry => option(entry.id, entry.report[cardKey].title || entry.title)));
       label.append(pick);
       extra.prepend(label);
     }
@@ -380,9 +389,11 @@ function inputForMeasurement(save) {
     captures.push(...Array.from(document.querySelectorAll(".timed-choice:checked"), item => item.value));
   }
   const params = {};
-  if (operation() === "fill-return") {
+  if (operation() === "fill-return" || operation() === "vent-return") {
     const card = element("saved-operating-card")?.value;
-    if (!card) throw new Error("Choose a complete saved operating card.");
+    if (!card) throw new Error(operation() === "vent-return"
+      ? "Choose a complete saved V226 vent handover card."
+      : "Choose a complete saved operating card.");
     params.card_id = card;
   }
   for (const input of document.querySelectorAll("[data-parameter]")) {
@@ -440,10 +451,74 @@ function profileChart(item) {
   draw.stroke();
   return canvas;
 }
+function fmtSeconds(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? String(Math.round(n * 100) / 100) : "—";
+}
+function intervalLabel(intervals) {
+  if (!Array.isArray(intervals) || !intervals.length) return "none";
+  return intervals.map(p => `[${fmtSeconds(p[0])},${fmtSeconds(p[1])}]`).join(" ∪ ");
+}
+function ventSummary(report) {
+  const adoption = report.adoption;
+  const recheck = report.adoption_recheck;
+  if (!adoption && !recheck) return null;
+  const box = make("div", undefined, "vent-summary");
+  if (adoption) {
+    box.append(make("h4", "排气交接结论 · 同一根轭、同一时间轴"));
+    const chosenText = adoption.chosen_use === "dual-chamber-ge-13"
+      ? "本次定交：双腔各累计 ≥ 13 s 排气演示（B、C 来自同一次真实安排）"
+      : adoption.chosen_use === "B-continuous-16"
+        ? "本次定交：B 路整个 16 s 不停的连续校对"
+        : "本次没有可先签的采用用途（证据缺证或冲突，先补段）";
+    box.append(make("p", chosenText, "vent-chosen"));
+    const d = adoption.dual || {};
+    const b = adoption.B_continuous || {};
+    const grid = make("div", undefined, "metrics");
+    for (const [label, value] of [
+      ["B 可签证秒", d.B_certifiable_s], ["C 可签证秒", d.C_certifiable_s],
+      ["双腔各≥13s", d.feasible ? "满足" : "不满足"],
+      ["B 全程16s", b.continuous_full_run ? "连续" : "中断"],
+      ["两用途同一安排", adoption.jointly_achievable_in_one_arrangement ? "可同时交" : "冲突"],
+    ]) {
+      const metric = make("div", undefined, "metric");
+      metric.append(make("strong", valueLabel(value)), make("small", label));
+      grid.append(metric);
+    }
+    box.append(grid);
+    if (adoption.chosen_reason) box.append(make("p", adoption.chosen_reason, "vent-reason"));
+    const sacrificed = adoption.sacrificed_use;
+    if (sacrificed) {
+      box.append(make("p", "另一项用途缺的时段：" + (sacrificed.title || ""), "vent-sacrifice-title"));
+      const list = make("ul", undefined, "vent-gaps");
+      for (const gap of sacrificed.missing_intervals || []) {
+        list.append(make("li", `${gap.circuit} ${intervalLabel([gap.interval])} s，缺 ${fmtSeconds(gap.seconds)} s — ${gap.reason}`));
+      }
+      box.append(list);
+      if (sacrificed.counterfactual) box.append(make("p", sacrificed.counterfactual, "vent-reason"));
+    }
+    if (adoption.conflict_explained) box.append(make("p", adoption.conflict_explained, "vent-note"));
+  }
+  if (recheck) {
+    box.append(make("h4", "现场独立返件再核对"));
+    const first = report.first_issue;
+    if (first) {
+      const kind = first.severity === "discrepancy" ? "第一处不符" : "第一处待补";
+      box.append(make("p", `${kind} · t=${fmtSeconds(first.t_s)}s 步骤 ${first.step}（${first.site || ""}）：${first.message}`,
+        first.severity === "discrepancy" ? "vent-bad" : "vent-pending"));
+    }
+    if (recheck.reason) {
+      box.append(make("p", recheck.reason, recheck.re_certified ? "vent-ok" : "vent-bad"));
+    }
+  }
+  return box;
+}
 function reportData(target, report, showDecision = true) {
   const result = [];
   if (report.legend) result.push(make("p",report.legend));
   if (showDecision && report.decision?.reason) result.push(make("p",report.decision.reason));
+  const vent = ventSummary(report);
+  if (vent) result.push(vent);
   if (report.profile) {
     const profile = profileChart(report.profile);
     if (profile) result.push(profile);
@@ -451,7 +526,8 @@ function reportData(target, report, showDecision = true) {
   for (const [key, rows] of Object.entries(report)) {
     if (key === "captures" || !Array.isArray(rows) || !rows.length || Array.isArray(rows[0]) || typeof rows[0] !== "object") continue;
     const detail = make("details",undefined,"data-block");
-    detail.open = ["levels", "openings", "timeline", "checkpoints", "tracer", "headroom"].includes(key);
+    detail.open = ["levels", "openings", "timeline", "checkpoints", "tracer", "headroom",
+      "segments", "circuit_periods", "segment_certification", "issue_log"].includes(key);
     const summary = make("summary",itemLabel(key) + " · " + rows.length);
     const content = make("div",undefined,"table-scroll");
     const table = make("table");
@@ -636,6 +712,9 @@ function updateEvidenceLinks() {
   element("download-native-crop").href = resURL(id, "native-crop.png");
   element("download-operation-card").hidden = !state.active.report.card;
   element("download-operation-card").href = resURL(id, "operating-card.csv");
+  const ventLink = element("download-vent-sheet");
+  ventLink.hidden = state.active.operation !== "vent-handover" || !state.active.report.vent_card;
+  ventLink.href = resURL(id, "vent-sheet.csv");
   element("download-table").href = resURL(id,"table.csv") + "?" + settings({name:element("table-choice").value});
 }
 async function review(status) {
@@ -690,6 +769,13 @@ click("open-demo",async () => {
   await listSurveys();
   await loadSurvey(survey.id);
   notice("Synthetic teaching tank ready.");
+});
+click("open-vent-demo",async () => {
+  notice("Synthesising the V226 shared-yoke trip, wet-B return and shared-mask return…");
+  const survey = await fetchJSON("/api/workspaces/demo-vent",json({}));
+  await listSurveys();
+  await loadSurvey(survey.id);
+  notice("V226 vent handover batch ready. Choose “Build a shared-yoke exhaust handover card”.");
 });
 click("new-survey",() => element("survey-dialog").showModal());
 click("upload-capture",() => element("upload-dialog").showModal());

@@ -1,0 +1,35 @@
+﻿Hydraulic Log · V226 共用轭双腔排气交接操作单（教学用）
+来源批次,hydraulicog-vent-handover-226-v1,工件码,226,原单班次,1,卡片证明,82628d47153dde265a59a0ab7f50f0134ae2842d475533a46c1914182c7be979
+本次采用用途,dual-chamber-ge-13,,结论,"同一次实拍安排（原单四个触发时刻 0, 7, 9, 16 s、同一根轭 第一段 x=12mm 保持到 7s，[7,9]s 换轭 12→0mm（2s），第二段 x=0mm 到 16s）下，B 可签证 14s、C 可签证 14s，两路各自累计均≥13s，满足双腔排气演示；该安排就是已拍到的真实执行，不把两路各自的最优时段相加。"
+未同时交付用途,B 路整个 16 秒不停的连续校对,缺口秒数,2.0
+缺口时段,B,7-9s,2.0,唯一一次换轭从 t=7s 触发开换到 t=9s 锁回 x=0，正好两秒，期间两路都中断
+
+逐照实读（按触发时刻排序）
+相对时刻s,步骤码,照片,原照SHA256,A水位mm,B水位mm,C水位mm,AB/BC/B vent/C vent 窗指示,B/C通风把手,实轭x mm,轭尖板列,轭读状态,B条RGB/判定,C条RGB/判定
+0.0,0,V226-原单-01-t00s-x12-锁轭,9ccb68177300caa7b0dd5684632848305d684802db38aba85b747dc20f93e9af,46.0,50.0,32.0,AB-inlet=water_open / B-vent=vent_open / BC-inlet=water_open / C-vent=vent_open,B=vent_open C=vent_open,12.0,355.0,engraved,"(189,204,104) / dry","(190,205,105) / dry"
+7.0,1,V226-原单-02-t07s-x12-换轭起点,b885fcb89392531b8960684b9ac48f35aef1556a91219c5e04d083719b1f6c73,46.0,50.0,32.0,AB-inlet=water_open / B-vent=vent_open / BC-inlet=water_open / C-vent=vent_open,B=vent_open C=vent_open,12.0,355.0,engraved,"(190,205,105) / dry","(190,205,105) / dry"
+9.0,2,V226-原单-03-t09s-x00-锁回,b596c191610a716e5921c8df4936f8bcf0d0b15a1bbcd99a6d153a6a76974713,46.0,32.0,50.0,AB-inlet=water_open / B-vent=vent_open / BC-inlet=water_open / C-vent=vent_open,B=vent_open C=vent_open,0.0,307.0,engraved,"(190,205,105) / dry","(190,205,105) / dry"
+16.0,3,V226-原单-04-t16s-x00-末照,01131bbddae219ce699d5d3fcc53ee1c3a77e03636dd91df045c907f1151e717,46.0,32.0,50.0,AB-inlet=water_open / B-vent=vent_open / BC-inlet=water_open / C-vent=vent_open,B=vent_open C=vent_open,0.0,307.0,engraved,"(190,205,105) / dry","(190,205,105) / dry"
+
+持轭段 × 每路可签证排气时段
+段,起s,止s,轭x mm,腔,喉高mm,段内最低裕度mm,水压穿越时刻s,计算有效区间,计算秒,段末试条,段判定,可签证区间,可签证秒,段末原照SHA256
+S1,0.0,7.0,12.0,B,51.0,1.0,,"[0,7]",7.0,dry,certified-dry｜干色且把手开·可签,"[0,7]",7.0,b885fcb89392531b8960684b9ac48f35aef1556a91219c5e04d083719b1f6c73
+S1,0.0,7.0,12.0,C,39.0,7.0,,"[0,7]",7.0,dry,certified-dry｜干色且把手开·可签,"[0,7]",7.0,b885fcb89392531b8960684b9ac48f35aef1556a91219c5e04d083719b1f6c73
+S2,9.0,16.0,0.0,B,39.0,7.0,,"[9,16]",7.0,dry,certified-dry｜干色且把手开·可签,"[9,16]",7.0,01131bbddae219ce699d5d3fcc53ee1c3a77e03636dd91df045c907f1151e717
+S2,9.0,16.0,0.0,C,51.0,1.0,,"[9,16]",7.0,dry,certified-dry｜干色且把手开·可签,"[9,16]",7.0,01131bbddae219ce699d5d3fcc53ee1c3a77e03636dd91df045c907f1151e717
+
+每路汇总（同一时间轴，不得把两路各自最优时间相加）
+腔,计算区间,计算累计s,可签证区间,可签证累计s
+B,"[0,7] ∪ [9,16]",14.0,"[0,7] ∪ [9,16]",14.0
+C,"[0,7] ∪ [9,16]",14.0,"[0,7] ∪ [9,16]",14.0
+
+用途比较（同一次真实安排）
+候选安排,B计算s,C计算s,双腔各≥13,B全程16
+fixed-yoke x=0 mm (no change),7.778,16.0,否,否
+fixed-yoke x=6 mm (no change),8.444,8.444,否,否
+fixed-yoke x=12 mm (no change),16.0,7.778,否,是
+fixed-yoke best balanced x=6 mm,8.444,8.444,否,否
+"one-change at the observed trigger bracket, joint x1/x2 scan",14.0,14.0,是,否
+
+冲突结论,"B 全程 16s 连续要求全程不换轭且固定 x>11；此时 C 喉=51-x<40，C 在水位升到喉高后即失效，最多约 7.9s；而双腔各≥13s 只能靠 [7,9] 两秒换轭把 x 从 12 换到 0，让 B 在高水位段用高喉、C 在高水位段用高喉。两个用途不可能由同一次真实安排同时交付。"
+教学签收,操作人：__________,教具核对：__________,日期：__________

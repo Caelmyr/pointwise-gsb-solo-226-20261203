@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import colour, colour_change, cover, contours, fill_card, lineaments, native_check, observations, optical_quality, quality, receiving, reflectance, registration, render, scale, texture, transects
+from . import colour, colour_change, cover, contours, fill_card, lineaments, native_check, observations, optical_quality, quality, receiving, reflectance, registration, render, scale, texture, transects, vent_handover
 from .store import hash_data, json_text
 from .values import InputError, mapping, record_id, sequence
 
@@ -55,6 +55,16 @@ TOOLS = OrderedDict([
                             fill_card.card, {"level_tolerance_mm":1}, "selection", "mm / ml")),
     ("fill-return", Operation("Receive an independent fill return", "Process and return", 1, fill_card.MAX_STAGES, "none",
                               receiving.repeat, {}, "selection", "mm / ml")),
+    ("vent-handover", Operation("Build a shared-yoke exhaust handover card", "Process and return", 4, fill_card.MAX_STAGES, "none",
+                                vent_handover.build_card,
+                                {"level_tolerance_mm": 1, "yoke_tolerance_mm": 0.75,
+                                 "strip_channel_tolerance": 10, "change_seconds": 2},
+                                "selection", "mm / s")),
+    ("vent-return", Operation("Receive an independent vent handover return", "Process and return", 4, fill_card.MAX_STAGES, "none",
+                              vent_handover.receive_return,
+                              {"level_tolerance_mm": 1, "yoke_tolerance_mm": 0.75,
+                               "strip_channel_tolerance": 10, "change_seconds": 2},
+                              "selection", "mm / s")),
     ("transect", Operation("Across-board density profile", "Inspection scan", 1, 1, "line", transects.transect,
                           {"spacing_mm": .012, "half_width_mm": .024, "blue_trace_threshold": .02, "min_change": .019}, "edge", "relative cue")),
     ("boundary-compare", Operation("Compare recorded density profiles", "Inspection scan", 2, 2, "line", transects.boundary_difference,
@@ -138,6 +148,9 @@ def compute(store, workspace_id, operation, capture_ids, parameters):
     options.update(mapping(parameters, "Measurement parameters"))
     if operation == "fill-return":
         retained = receiving.get_card(store, workspace_id, options)
+        report, arrays = tool.handler(frames, options, retained)
+    elif operation == "vent-return":
+        retained = vent_handover.get_vent_card(store, workspace_id, options)
         report, arrays = tool.handler(frames, options, retained)
     elif tool.maximum > 2:
         report, arrays = tool.handler(frames, options)

@@ -158,3 +158,18 @@ button.primary{background:#3d654b;border-color:#3d654b}
 .capture-button[aria-pressed=true]{background:#e7e8d9;border-color:#8ca38e}
 .table-scroll{background:#fcfbf3}
 #saved-operating-card{display:block;width:100%;margin:5px 0 10px}
+
+/* V226 shared-yoke vent handover summary */
+.vent-summary{margin:12px 0;padding:11px 13px;border:1px solid #b9c6b2;border-left:4px solid #3d654b;border-radius:6px;background:#f4f6ea;font-size:13px;line-height:1.55}
+.vent-summary h4{margin:0 0 6px;font-size:14px;color:#23402f}
+.vent-summary p{margin:6px 0}
+.vent-chosen{font-weight:700;color:#23402f}
+.vent-reason{color:#33483f}
+.vent-note{color:#5a6b60;font-size:12px;border-top:1px dashed #c3ccb8;padding-top:7px;margin-top:8px}
+.vent-sacrifice-title{font-weight:700;color:#8a4b2a;margin-bottom:2px}
+.vent-gaps{margin:2px 0 6px;padding-left:20px}
+.vent-gaps li{margin:2px 0}
+.vent-ok{color:#2f6b46;font-weight:650}
+.vent-bad{color:#9c3327;font-weight:650}
+.vent-pending{color:#8a6214;font-weight:650}
+#open-vent-demo{margin-left:6px}

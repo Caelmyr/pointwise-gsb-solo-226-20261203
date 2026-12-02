@@ -1,0 +1,678 @@
+{
+  "adoption_recheck": {
+    "B_certifiable_s": 14.0,
+    "C_certifiable_s": 14.0,
+    "chosen_use": "dual-chamber-ge-13",
+    "re_certified": true,
+    "reason": "独立返件在同一时间轴上再次证得 B、C 各≥目标秒数，原承诺用途可再签证。",
+    "threshold_s": 13.0
+  },
+  "card_language": "zh-CN",
+  "card_proof": "82628d47153dde265a59a0ab7f50f0134ae2842d475533a46c1914182c7be979",
+  "card_title": "V226 共用轭双腔排气交接卡",
+  "checkpoints": [
+    {
+      "card_name": "V226-原单-01-t00s-x12-锁轭",
+      "inconsistent": [],
+      "measurements": [
+        {
+          "chamber": "A",
+          "difference_mm": 0.0,
+          "recorded_mm": 46.0,
+          "return_mm": 46.0,
+          "same": true
+        },
+        {
+          "chamber": "B",
+          "difference_mm": 0.0,
+          "recorded_mm": 50.0,
+          "return_mm": 50.0,
+          "same": true
+        },
+        {
+          "chamber": "C",
+          "difference_mm": 0.0,
+          "recorded_mm": 32.0,
+          "return_mm": 32.0,
+          "same": true
+        }
+      ],
+      "missing": [],
+      "original_sha256": "69f2f24c7102c195463d76f089cb5f5da392d3d7cf7ca0fab7d1d74764d6b47a",
+      "return_name": "V226-返件三甲干条-01-t00s",
+      "shift": 2,
+      "step": 0,
+      "strip_checks": [
+        {
+          "card_state": "dry",
+          "chamber": "B",
+          "return_rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "return_state": "dry",
+          "same": true
+        },
+        {
+          "card_state": "dry",
+          "chamber": "C",
+          "return_rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "return_state": "dry",
+          "same": true
+        }
+      ],
+      "t_s": 0.0,
+      "window_checks": [
+        {
+          "card": "water_open",
+          "port": "AB-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "water_open",
+          "port": "BC-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "B-vent",
+          "return": "vent_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "C-vent",
+          "return": "vent_open"
+        }
+      ],
+      "workpiece": 226,
+      "yoke_check": {
+        "card_observed": "engraved",
+        "card_x_mm": 12.0,
+        "difference_mm": 0.0,
+        "return_observed": "engraved",
+        "return_x_mm": 12.0,
+        "same": true
+      }
+    },
+    {
+      "card_name": "V226-原单-02-t07s-x12-换轭起点",
+      "inconsistent": [],
+      "measurements": [
+        {
+          "chamber": "A",
+          "difference_mm": 0.0,
+          "recorded_mm": 46.0,
+          "return_mm": 46.0,
+          "same": true
+        },
+        {
+          "chamber": "B",
+          "difference_mm": 0.0,
+          "recorded_mm": 50.0,
+          "return_mm": 50.0,
+          "same": true
+        },
+        {
+          "chamber": "C",
+          "difference_mm": 0.0,
+          "recorded_mm": 32.0,
+          "return_mm": 32.0,
+          "same": true
+        }
+      ],
+      "missing": [],
+      "original_sha256": "88ffbea32e84a98f467d7d03cc37746c3c22a5397b1e4114dbdbf5b7b8688b83",
+      "return_name": "V226-返件三甲干条-02-t07s",
+      "shift": 2,
+      "step": 1,
+      "strip_checks": [
+        {
+          "card_state": "dry",
+          "chamber": "B",
+          "return_rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "return_state": "dry",
+          "same": true
+        },
+        {
+          "card_state": "dry",
+          "chamber": "C",
+          "return_rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "return_state": "dry",
+          "same": true
+        }
+      ],
+      "t_s": 7.0,
+      "window_checks": [
+        {
+          "card": "water_open",
+          "port": "AB-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "water_open",
+          "port": "BC-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "B-vent",
+          "return": "vent_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "C-vent",
+          "return": "vent_open"
+        }
+      ],
+      "workpiece": 226,
+      "yoke_check": {
+        "card_observed": "engraved",
+        "card_x_mm": 12.0,
+        "difference_mm": 0.0,
+        "return_observed": "engraved",
+        "return_x_mm": 12.0,
+        "same": true
+      }
+    },
+    {
+      "card_name": "V226-原单-03-t09s-x00-锁回",
+      "inconsistent": [],
+      "measurements": [
+        {
+          "chamber": "A",
+          "difference_mm": 0.0,
+          "recorded_mm": 46.0,
+          "return_mm": 46.0,
+          "same": true
+        },
+        {
+          "chamber": "B",
+          "difference_mm": 0.0,
+          "recorded_mm": 32.0,
+          "return_mm": 32.0,
+          "same": true
+        },
+        {
+          "chamber": "C",
+          "difference_mm": 0.0,
+          "recorded_mm": 50.0,
+          "return_mm": 50.0,
+          "same": true
+        }
+      ],
+      "missing": [],
+      "original_sha256": "bb5061cc09e0db57283002785b2746d05a7c6b4dae6b2bd217d8b9f54cd6683c",
+      "return_name": "V226-返件三甲干条-03-t09s",
+      "shift": 2,
+      "step": 2,
+      "strip_checks": [
+        {
+          "card_state": "dry",
+          "chamber": "B",
+          "return_rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "return_state": "dry",
+          "same": true
+        },
+        {
+          "card_state": "dry",
+          "chamber": "C",
+          "return_rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "return_state": "dry",
+          "same": true
+        }
+      ],
+      "t_s": 9.0,
+      "window_checks": [
+        {
+          "card": "water_open",
+          "port": "AB-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "water_open",
+          "port": "BC-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "B-vent",
+          "return": "vent_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "C-vent",
+          "return": "vent_open"
+        }
+      ],
+      "workpiece": 226,
+      "yoke_check": {
+        "card_observed": "engraved",
+        "card_x_mm": 0.0,
+        "difference_mm": 0.0,
+        "return_observed": "engraved",
+        "return_x_mm": 0.0,
+        "same": true
+      }
+    },
+    {
+      "card_name": "V226-原单-04-t16s-x00-末照",
+      "inconsistent": [],
+      "measurements": [
+        {
+          "chamber": "A",
+          "difference_mm": 0.0,
+          "recorded_mm": 46.0,
+          "return_mm": 46.0,
+          "same": true
+        },
+        {
+          "chamber": "B",
+          "difference_mm": 0.0,
+          "recorded_mm": 32.0,
+          "return_mm": 32.0,
+          "same": true
+        },
+        {
+          "chamber": "C",
+          "difference_mm": 0.0,
+          "recorded_mm": 50.0,
+          "return_mm": 50.0,
+          "same": true
+        }
+      ],
+      "missing": [],
+      "original_sha256": "ca7d8ec2513c5741d6b11d1cf9445fb9a4d7f84b12ecc232bcde7719de6923e8",
+      "return_name": "V226-返件三甲干条-04-t16s",
+      "shift": 2,
+      "step": 3,
+      "strip_checks": [
+        {
+          "card_state": "dry",
+          "chamber": "B",
+          "return_rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "return_state": "dry",
+          "same": true
+        },
+        {
+          "card_state": "dry",
+          "chamber": "C",
+          "return_rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "return_state": "dry",
+          "same": true
+        }
+      ],
+      "t_s": 16.0,
+      "window_checks": [
+        {
+          "card": "water_open",
+          "port": "AB-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "water_open",
+          "port": "BC-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "B-vent",
+          "return": "vent_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "C-vent",
+          "return": "vent_open"
+        }
+      ],
+      "workpiece": 226,
+      "yoke_check": {
+        "card_observed": "engraved",
+        "card_x_mm": 0.0,
+        "difference_mm": 0.0,
+        "return_observed": "engraved",
+        "return_x_mm": 0.0,
+        "same": true
+      }
+    }
+  ],
+  "conflicts": [],
+  "decision": {
+    "reason": "独立返件重读工件/班次、实水位、机械窗、实际轭刻与换位前后触发时刻，并在同一时间轴上重新证得原采用的排气用途。",
+    "usable": true
+  },
+  "first_issue": null,
+  "issue_log": [],
+  "missing": [],
+  "pending_items": [],
+  "return_groups": [
+    "V226-返件三甲干条-01-t00s",
+    "V226-返件三甲干条-02-t07s",
+    "V226-返件三甲干条-03-t09s",
+    "V226-返件三甲干条-04-t16s"
+  ],
+  "return_periods": [
+    {
+      "certifiable_intervals": [
+        [
+          0.0,
+          7.0
+        ],
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "certifiable_seconds": 14.0,
+      "circuit": "B",
+      "computed_intervals": [
+        [
+          0.0,
+          7.0
+        ],
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "computed_seconds": 14.0,
+      "pending_segments": [],
+      "withheld_segments": []
+    },
+    {
+      "certifiable_intervals": [
+        [
+          0.0,
+          7.0
+        ],
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "certifiable_seconds": 14.0,
+      "circuit": "C",
+      "computed_intervals": [
+        [
+          0.0,
+          7.0
+        ],
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "computed_seconds": 14.0,
+      "pending_segments": [],
+      "withheld_segments": []
+    }
+  ],
+  "return_schedule": {
+    "change": {
+      "end_name": "V226-返件三甲干条-03-t09s",
+      "end_sha256": "bb5061cc09e0db57283002785b2746d05a7c6b4dae6b2bd217d8b9f54cd6683c",
+      "end_step": 2,
+      "seconds": 2.0,
+      "start_name": "V226-返件三甲干条-02-t07s",
+      "start_sha256": "88ffbea32e84a98f467d7d03cc37746c3c22a5397b1e4114dbdbf5b7b8688b83",
+      "start_step": 1,
+      "t_end": 9.0,
+      "t_start": 7.0,
+      "x_from": 12.0,
+      "x_to": 0.0
+    },
+    "change_seconds": 2.0,
+    "faults": [],
+    "segments": [
+      {
+        "change_side": "before-change",
+        "end_index": 1,
+        "id": "S1",
+        "start_index": 0,
+        "t_end": 7.0,
+        "t_start": 0.0,
+        "throat_B_mm": 51.0,
+        "throat_C_mm": 39.0,
+        "x_mm": 12.0
+      },
+      {
+        "change_side": "after-change",
+        "end_index": 3,
+        "id": "S2",
+        "start_index": 2,
+        "t_end": 16.0,
+        "t_start": 9.0,
+        "throat_B_mm": 39.0,
+        "throat_C_mm": 51.0,
+        "x_mm": 0.0
+      }
+    ],
+    "shape": "one-change"
+  },
+  "return_state": "matches",
+  "segment_certification": [
+    {
+      "certifiable_intervals": [
+        [
+          0.0,
+          7.0
+        ]
+      ],
+      "certifiable_seconds": 7.0,
+      "chamber": "B",
+      "crossing_times_s": [],
+      "end_photo": "V226-返件三甲干条-02-t07s",
+      "end_sha256": "88ffbea32e84a98f467d7d03cc37746c3c22a5397b1e4114dbdbf5b7b8688b83",
+      "end_step": 1,
+      "hydraulic_intervals": [
+        [
+          0.0,
+          7.0
+        ]
+      ],
+      "hydraulic_seconds": 7.0,
+      "level_end_mm": 50.0,
+      "level_start_mm": 50.0,
+      "min_level_minus_throat_margin_mm": 1.0,
+      "segment": "S1",
+      "shape": "one-change",
+      "start_step": 0,
+      "strip_board_xy": [
+        259,
+        338
+      ],
+      "strip_dry_fraction": 1.0,
+      "strip_observed": "dry",
+      "strip_rgb": [
+        190.0,
+        205.0,
+        105.0
+      ],
+      "strip_verdict": "certified-dry",
+      "strip_wet_fraction": 0.0,
+      "t_end_s": 7.0,
+      "t_start_s": 0.0,
+      "throat_mm": 51.0,
+      "vent_handle_end_state": "vent_open",
+      "verdict_reason": "",
+      "x_mm": 12.0
+    },
+    {
+      "certifiable_intervals": [
+        [
+          0.0,
+          7.0
+        ]
+      ],
+      "certifiable_seconds": 7.0,
+      "chamber": "C",
+      "crossing_times_s": [],
+      "end_photo": "V226-返件三甲干条-02-t07s",
+      "end_sha256": "88ffbea32e84a98f467d7d03cc37746c3c22a5397b1e4114dbdbf5b7b8688b83",
+      "end_step": 1,
+      "hydraulic_intervals": [
+        [
+          0.0,
+          7.0
+        ]
+      ],
+      "hydraulic_seconds": 7.0,
+      "level_end_mm": 32.0,
+      "level_start_mm": 32.0,
+      "min_level_minus_throat_margin_mm": 7.0,
+      "segment": "S1",
+      "shape": "one-change",
+      "start_step": 0,
+      "strip_board_xy": [
+        449,
+        338
+      ],
+      "strip_dry_fraction": 1.0,
+      "strip_observed": "dry",
+      "strip_rgb": [
+        190.0,
+        205.0,
+        105.0
+      ],
+      "strip_verdict": "certified-dry",
+      "strip_wet_fraction": 0.0,
+      "t_end_s": 7.0,
+      "t_start_s": 0.0,
+      "throat_mm": 39.0,
+      "vent_handle_end_state": "vent_open",
+      "verdict_reason": "",
+      "x_mm": 12.0
+    },
+    {
+      "certifiable_intervals": [
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "certifiable_seconds": 7.0,
+      "chamber": "B",
+      "crossing_times_s": [],
+      "end_photo": "V226-返件三甲干条-04-t16s",
+      "end_sha256": "ca7d8ec2513c5741d6b11d1cf9445fb9a4d7f84b12ecc232bcde7719de6923e8",
+      "end_step": 3,
+      "hydraulic_intervals": [
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "hydraulic_seconds": 7.0,
+      "level_end_mm": 32.0,
+      "level_start_mm": 32.0,
+      "min_level_minus_throat_margin_mm": 7.0,
+      "segment": "S2",
+      "shape": "one-change",
+      "start_step": 2,
+      "strip_board_xy": [
+        259,
+        338
+      ],
+      "strip_dry_fraction": 1.0,
+      "strip_observed": "dry",
+      "strip_rgb": [
+        190.0,
+        205.0,
+        105.0
+      ],
+      "strip_verdict": "certified-dry",
+      "strip_wet_fraction": 0.0,
+      "t_end_s": 16.0,
+      "t_start_s": 9.0,
+      "throat_mm": 39.0,
+      "vent_handle_end_state": "vent_open",
+      "verdict_reason": "",
+      "x_mm": 0.0
+    },
+    {
+      "certifiable_intervals": [
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "certifiable_seconds": 7.0,
+      "chamber": "C",
+      "crossing_times_s": [],
+      "end_photo": "V226-返件三甲干条-04-t16s",
+      "end_sha256": "ca7d8ec2513c5741d6b11d1cf9445fb9a4d7f84b12ecc232bcde7719de6923e8",
+      "end_step": 3,
+      "hydraulic_intervals": [
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "hydraulic_seconds": 7.0,
+      "level_end_mm": 50.0,
+      "level_start_mm": 50.0,
+      "min_level_minus_throat_margin_mm": 1.0,
+      "segment": "S2",
+      "shape": "one-change",
+      "start_step": 2,
+      "strip_board_xy": [
+        449,
+        338
+      ],
+      "strip_dry_fraction": 1.0,
+      "strip_observed": "dry",
+      "strip_rgb": [
+        190.0,
+        205.0,
+        105.0
+      ],
+      "strip_verdict": "certified-dry",
+      "strip_wet_fraction": 0.0,
+      "t_end_s": 16.0,
+      "t_start_s": 9.0,
+      "throat_mm": 51.0,
+      "vent_handle_end_state": "vent_open",
+      "verdict_reason": "",
+      "x_mm": 0.0
+    }
+  ],
+  "statistics": {
+    "B_certifiable_seconds": 14.0,
+    "C_certifiable_seconds": 14.0,
+    "conflicts": 0,
+    "expected_triggers": 4,
+    "issues": 0,
+    "missing": 0,
+    "photographed_triggers": 4,
+    "state": "matches"
+  },
+  "title": "V226 独立返件排气核对 · Receive an independent vent handover return"
+}

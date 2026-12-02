@@ -1,0 +1,56 @@
+{
+  "source": "hydraulicog-vent-handover-226-v1",
+  "chosen_use": "dual-chamber-ge-13",
+  "B_certifiable_seconds": 14.0,
+  "C_certifiable_seconds": 14.0,
+  "dual_target_seconds": 13.0,
+  "B_continuous_full_16": false,
+  "sacrificed_gap": [
+    {
+      "circuit": "B",
+      "interval": [
+        7.0,
+        9.0
+      ],
+      "seconds": 2.0,
+      "reason": "唯一一次换轭从 t=7s 触发开换到 t=9s 锁回 x=0，正好两秒，期间两路都中断"
+    }
+  ],
+  "receipts": {
+    "return-clean": {
+      "state": "matches",
+      "first_issue": null,
+      "B_certifiable_s": 14.0,
+      "C_certifiable_s": 14.0
+    },
+    "return-wet": {
+      "state": "different",
+      "first_issue": {
+        "t_s": 7.0,
+        "step": 1,
+        "severity": "discrepancy",
+        "site": "B-strip",
+        "segment": "S1",
+        "chamber": "B",
+        "message": "第 S1 段末照中 B 显色条已显湿 RGB (196,58,94)（湿色 (196,58,94) 附近）；按规则整段不能签成一直干通，该段可签证时段暂扣。"
+      },
+      "B_certifiable_s": 7.0,
+      "C_certifiable_s": 14.0
+    },
+    "return-mask": {
+      "state": "pending",
+      "first_issue": {
+        "t_s": 7.0,
+        "step": 1,
+        "severity": "pending",
+        "site": "C-strip",
+        "segment": "S1",
+        "chamber": "C",
+        "message": "第 S1 段末照 C 显色条原遮罩下无有效原读（观测 missing，有效样本占比 0.2222）；该段待补原读或清晰复照后再签。"
+      },
+      "B_certifiable_s": 14.0,
+      "C_certifiable_s": 0
+    }
+  },
+  "card_proof": "82628d47153dde265a59a0ab7f50f0134ae2842d475533a46c1914182c7be979"
+}

@@ -1,0 +1,704 @@
+{
+  "adoption_recheck": {
+    "B_certifiable_s": 7.0,
+    "C_certifiable_s": 14.0,
+    "chosen_use": "dual-chamber-ge-13",
+    "re_certified": false,
+    "reason": "该返件自身可签证 B 7s / C 14s，按其试条与原读证据不能再签证原采用的双腔用途。",
+    "threshold_s": 13.0
+  },
+  "card_language": "zh-CN",
+  "card_proof": "82628d47153dde265a59a0ab7f50f0134ae2842d475533a46c1914182c7be979",
+  "card_title": "V226 共用轭双腔排气交接卡",
+  "checkpoints": [
+    {
+      "card_name": "V226-原单-01-t00s-x12-锁轭",
+      "inconsistent": [],
+      "measurements": [
+        {
+          "chamber": "A",
+          "difference_mm": 0.0,
+          "recorded_mm": 46.0,
+          "return_mm": 46.0,
+          "same": true
+        },
+        {
+          "chamber": "B",
+          "difference_mm": 0.0,
+          "recorded_mm": 50.0,
+          "return_mm": 50.0,
+          "same": true
+        },
+        {
+          "chamber": "C",
+          "difference_mm": 0.0,
+          "recorded_mm": 32.0,
+          "return_mm": 32.0,
+          "same": true
+        }
+      ],
+      "missing": [],
+      "original_sha256": "59192108479d239cd60626737d05ca9f3b30248388a3f1316e18c8f79121eae3",
+      "return_name": "V226-返件一湿B-01-t00s",
+      "shift": 3,
+      "step": 0,
+      "strip_checks": [
+        {
+          "card_state": "dry",
+          "chamber": "B",
+          "return_rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "return_state": "dry",
+          "same": true
+        },
+        {
+          "card_state": "dry",
+          "chamber": "C",
+          "return_rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "return_state": "dry",
+          "same": true
+        }
+      ],
+      "t_s": 0.0,
+      "window_checks": [
+        {
+          "card": "water_open",
+          "port": "AB-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "water_open",
+          "port": "BC-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "B-vent",
+          "return": "vent_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "C-vent",
+          "return": "vent_open"
+        }
+      ],
+      "workpiece": 226,
+      "yoke_check": {
+        "card_observed": "engraved",
+        "card_x_mm": 12.0,
+        "difference_mm": 0.0,
+        "return_observed": "engraved",
+        "return_x_mm": 12.0,
+        "same": true
+      }
+    },
+    {
+      "card_name": "V226-原单-02-t07s-x12-换轭起点",
+      "inconsistent": [
+        "步骤 1 B 显色条显湿（洋红） RGB (196,58,94)，原卡同刻为 dry（干色绿黄）"
+      ],
+      "measurements": [
+        {
+          "chamber": "A",
+          "difference_mm": 0.0,
+          "recorded_mm": 46.0,
+          "return_mm": 46.0,
+          "same": true
+        },
+        {
+          "chamber": "B",
+          "difference_mm": 0.0,
+          "recorded_mm": 50.0,
+          "return_mm": 50.0,
+          "same": true
+        },
+        {
+          "chamber": "C",
+          "difference_mm": 0.0,
+          "recorded_mm": 32.0,
+          "return_mm": 32.0,
+          "same": true
+        }
+      ],
+      "missing": [],
+      "original_sha256": "9701d55f5ae90f895a0415c503016426ccf795b2187d74e505dfb7eded28835f",
+      "return_name": "V226-返件一湿B-02-t07s-B条湿",
+      "shift": 3,
+      "step": 1,
+      "strip_checks": [
+        {
+          "card_state": "dry",
+          "chamber": "B",
+          "return_rgb": [
+            196.0,
+            58.0,
+            94.0
+          ],
+          "return_state": "wet",
+          "same": false
+        },
+        {
+          "card_state": "dry",
+          "chamber": "C",
+          "return_rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "return_state": "dry",
+          "same": true
+        }
+      ],
+      "t_s": 7.0,
+      "window_checks": [
+        {
+          "card": "water_open",
+          "port": "AB-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "water_open",
+          "port": "BC-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "B-vent",
+          "return": "vent_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "C-vent",
+          "return": "vent_open"
+        }
+      ],
+      "workpiece": 226,
+      "yoke_check": {
+        "card_observed": "engraved",
+        "card_x_mm": 12.0,
+        "difference_mm": 0.0,
+        "return_observed": "engraved",
+        "return_x_mm": 12.0,
+        "same": true
+      }
+    },
+    {
+      "card_name": "V226-原单-03-t09s-x00-锁回",
+      "inconsistent": [],
+      "measurements": [
+        {
+          "chamber": "A",
+          "difference_mm": 0.0,
+          "recorded_mm": 46.0,
+          "return_mm": 46.0,
+          "same": true
+        },
+        {
+          "chamber": "B",
+          "difference_mm": 0.0,
+          "recorded_mm": 32.0,
+          "return_mm": 32.0,
+          "same": true
+        },
+        {
+          "chamber": "C",
+          "difference_mm": 0.0,
+          "recorded_mm": 50.0,
+          "return_mm": 50.0,
+          "same": true
+        }
+      ],
+      "missing": [],
+      "original_sha256": "75dee220fdedd4d0d36ac573cdc5a5b47657e961f51e35bf4c0b8f58368fb43d",
+      "return_name": "V226-返件一湿B-03-t09s",
+      "shift": 3,
+      "step": 2,
+      "strip_checks": [
+        {
+          "card_state": "dry",
+          "chamber": "B",
+          "return_rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "return_state": "dry",
+          "same": true
+        },
+        {
+          "card_state": "dry",
+          "chamber": "C",
+          "return_rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "return_state": "dry",
+          "same": true
+        }
+      ],
+      "t_s": 9.0,
+      "window_checks": [
+        {
+          "card": "water_open",
+          "port": "AB-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "water_open",
+          "port": "BC-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "B-vent",
+          "return": "vent_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "C-vent",
+          "return": "vent_open"
+        }
+      ],
+      "workpiece": 226,
+      "yoke_check": {
+        "card_observed": "engraved",
+        "card_x_mm": 0.0,
+        "difference_mm": 0.0,
+        "return_observed": "engraved",
+        "return_x_mm": 0.0,
+        "same": true
+      }
+    },
+    {
+      "card_name": "V226-原单-04-t16s-x00-末照",
+      "inconsistent": [],
+      "measurements": [
+        {
+          "chamber": "A",
+          "difference_mm": 0.0,
+          "recorded_mm": 46.0,
+          "return_mm": 46.0,
+          "same": true
+        },
+        {
+          "chamber": "B",
+          "difference_mm": 0.0,
+          "recorded_mm": 32.0,
+          "return_mm": 32.0,
+          "same": true
+        },
+        {
+          "chamber": "C",
+          "difference_mm": 0.0,
+          "recorded_mm": 50.0,
+          "return_mm": 50.0,
+          "same": true
+        }
+      ],
+      "missing": [],
+      "original_sha256": "7d5a3786083669a4c06833a093ca7ddb47a789559d74193bd34b941c24408f69",
+      "return_name": "V226-返件一湿B-04-t16s",
+      "shift": 3,
+      "step": 3,
+      "strip_checks": [
+        {
+          "card_state": "dry",
+          "chamber": "B",
+          "return_rgb": [
+            191.0,
+            206.0,
+            106.0
+          ],
+          "return_state": "dry",
+          "same": true
+        },
+        {
+          "card_state": "dry",
+          "chamber": "C",
+          "return_rgb": [
+            190.0,
+            205.0,
+            105.0
+          ],
+          "return_state": "dry",
+          "same": true
+        }
+      ],
+      "t_s": 16.0,
+      "window_checks": [
+        {
+          "card": "water_open",
+          "port": "AB-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "water_open",
+          "port": "BC-inlet",
+          "return": "water_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "B-vent",
+          "return": "vent_open"
+        },
+        {
+          "card": "vent_open",
+          "port": "C-vent",
+          "return": "vent_open"
+        }
+      ],
+      "workpiece": 226,
+      "yoke_check": {
+        "card_observed": "engraved",
+        "card_x_mm": 0.0,
+        "difference_mm": 0.0,
+        "return_observed": "engraved",
+        "return_x_mm": 0.0,
+        "same": true
+      }
+    }
+  ],
+  "conflicts": [
+    "步骤 1 B 显色条显湿（洋红） RGB (196,58,94)，原卡同刻为 dry（干色绿黄）"
+  ],
+  "decision": {
+    "reason": "独立现场返件与留存排气卡存在已证实不符；下方 issue_log 按触发时刻给出第一处不符。",
+    "usable": false
+  },
+  "first_issue": {
+    "chamber": "B",
+    "message": "第 S1 段末照中 B 显色条已显湿 RGB (196,58,94)（湿色 (196,58,94) 附近）；按规则整段不能签成一直干通，该段可签证时段暂扣。",
+    "segment": "S1",
+    "severity": "discrepancy",
+    "site": "B-strip",
+    "step": 1,
+    "t_s": 7.0
+  },
+  "issue_log": [
+    {
+      "chamber": "B",
+      "message": "第 S1 段末照中 B 显色条已显湿 RGB (196,58,94)（湿色 (196,58,94) 附近）；按规则整段不能签成一直干通，该段可签证时段暂扣。",
+      "segment": "S1",
+      "severity": "discrepancy",
+      "site": "B-strip",
+      "step": 1,
+      "t_s": 7.0
+    }
+  ],
+  "missing": [],
+  "pending_items": [],
+  "return_groups": [
+    "V226-返件一湿B-01-t00s",
+    "V226-返件一湿B-02-t07s-B条湿",
+    "V226-返件一湿B-03-t09s",
+    "V226-返件一湿B-04-t16s"
+  ],
+  "return_periods": [
+    {
+      "certifiable_intervals": [
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "certifiable_seconds": 7.0,
+      "circuit": "B",
+      "computed_intervals": [
+        [
+          0.0,
+          7.0
+        ],
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "computed_seconds": 14.0,
+      "pending_segments": [],
+      "withheld_segments": [
+        {
+          "end_sha256": "9701d55f5ae90f895a0415c503016426ccf795b2187d74e505dfb7eded28835f",
+          "intervals": [
+            [
+              0.0,
+              7.0
+            ]
+          ],
+          "reason": "第 S1 段末照中 B 显色条已显湿 RGB (196,58,94)（湿色 (196,58,94) 附近）；按规则整段不能签成一直干通，该段可签证时段暂扣。",
+          "seconds": 7.0,
+          "segment": "S1"
+        }
+      ]
+    },
+    {
+      "certifiable_intervals": [
+        [
+          0.0,
+          7.0
+        ],
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "certifiable_seconds": 14.0,
+      "circuit": "C",
+      "computed_intervals": [
+        [
+          0.0,
+          7.0
+        ],
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "computed_seconds": 14.0,
+      "pending_segments": [],
+      "withheld_segments": []
+    }
+  ],
+  "return_schedule": {
+    "change": {
+      "end_name": "V226-返件一湿B-03-t09s",
+      "end_sha256": "75dee220fdedd4d0d36ac573cdc5a5b47657e961f51e35bf4c0b8f58368fb43d",
+      "end_step": 2,
+      "seconds": 2.0,
+      "start_name": "V226-返件一湿B-02-t07s-B条湿",
+      "start_sha256": "9701d55f5ae90f895a0415c503016426ccf795b2187d74e505dfb7eded28835f",
+      "start_step": 1,
+      "t_end": 9.0,
+      "t_start": 7.0,
+      "x_from": 12.0,
+      "x_to": 0.0
+    },
+    "change_seconds": 2.0,
+    "faults": [],
+    "segments": [
+      {
+        "change_side": "before-change",
+        "end_index": 1,
+        "id": "S1",
+        "start_index": 0,
+        "t_end": 7.0,
+        "t_start": 0.0,
+        "throat_B_mm": 51.0,
+        "throat_C_mm": 39.0,
+        "x_mm": 12.0
+      },
+      {
+        "change_side": "after-change",
+        "end_index": 3,
+        "id": "S2",
+        "start_index": 2,
+        "t_end": 16.0,
+        "t_start": 9.0,
+        "throat_B_mm": 39.0,
+        "throat_C_mm": 51.0,
+        "x_mm": 0.0
+      }
+    ],
+    "shape": "one-change"
+  },
+  "return_state": "different",
+  "segment_certification": [
+    {
+      "certifiable_intervals": [],
+      "certifiable_seconds": 0,
+      "chamber": "B",
+      "crossing_times_s": [],
+      "end_photo": "V226-返件一湿B-02-t07s-B条湿",
+      "end_sha256": "9701d55f5ae90f895a0415c503016426ccf795b2187d74e505dfb7eded28835f",
+      "end_step": 1,
+      "hydraulic_intervals": [
+        [
+          0.0,
+          7.0
+        ]
+      ],
+      "hydraulic_seconds": 7.0,
+      "level_end_mm": 50.0,
+      "level_start_mm": 50.0,
+      "min_level_minus_throat_margin_mm": 1.0,
+      "segment": "S1",
+      "shape": "one-change",
+      "start_step": 0,
+      "strip_board_xy": [
+        259,
+        338
+      ],
+      "strip_dry_fraction": 0.0,
+      "strip_observed": "wet",
+      "strip_rgb": [
+        196.0,
+        58.0,
+        94.0
+      ],
+      "strip_verdict": "strip-wet-withheld",
+      "strip_wet_fraction": 1.0,
+      "t_end_s": 7.0,
+      "t_start_s": 0.0,
+      "throat_mm": 51.0,
+      "vent_handle_end_state": "vent_open",
+      "verdict_reason": "第 S1 段末照中 B 显色条已显湿 RGB (196,58,94)（湿色 (196,58,94) 附近）；按规则整段不能签成一直干通，该段可签证时段暂扣。",
+      "x_mm": 12.0
+    },
+    {
+      "certifiable_intervals": [
+        [
+          0.0,
+          7.0
+        ]
+      ],
+      "certifiable_seconds": 7.0,
+      "chamber": "C",
+      "crossing_times_s": [],
+      "end_photo": "V226-返件一湿B-02-t07s-B条湿",
+      "end_sha256": "9701d55f5ae90f895a0415c503016426ccf795b2187d74e505dfb7eded28835f",
+      "end_step": 1,
+      "hydraulic_intervals": [
+        [
+          0.0,
+          7.0
+        ]
+      ],
+      "hydraulic_seconds": 7.0,
+      "level_end_mm": 32.0,
+      "level_start_mm": 32.0,
+      "min_level_minus_throat_margin_mm": 7.0,
+      "segment": "S1",
+      "shape": "one-change",
+      "start_step": 0,
+      "strip_board_xy": [
+        449,
+        338
+      ],
+      "strip_dry_fraction": 1.0,
+      "strip_observed": "dry",
+      "strip_rgb": [
+        190.0,
+        205.0,
+        105.0
+      ],
+      "strip_verdict": "certified-dry",
+      "strip_wet_fraction": 0.0,
+      "t_end_s": 7.0,
+      "t_start_s": 0.0,
+      "throat_mm": 39.0,
+      "vent_handle_end_state": "vent_open",
+      "verdict_reason": "",
+      "x_mm": 12.0
+    },
+    {
+      "certifiable_intervals": [
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "certifiable_seconds": 7.0,
+      "chamber": "B",
+      "crossing_times_s": [],
+      "end_photo": "V226-返件一湿B-04-t16s",
+      "end_sha256": "7d5a3786083669a4c06833a093ca7ddb47a789559d74193bd34b941c24408f69",
+      "end_step": 3,
+      "hydraulic_intervals": [
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "hydraulic_seconds": 7.0,
+      "level_end_mm": 32.0,
+      "level_start_mm": 32.0,
+      "min_level_minus_throat_margin_mm": 7.0,
+      "segment": "S2",
+      "shape": "one-change",
+      "start_step": 2,
+      "strip_board_xy": [
+        259,
+        338
+      ],
+      "strip_dry_fraction": 1.0,
+      "strip_observed": "dry",
+      "strip_rgb": [
+        191.0,
+        206.0,
+        106.0
+      ],
+      "strip_verdict": "certified-dry",
+      "strip_wet_fraction": 0.0,
+      "t_end_s": 16.0,
+      "t_start_s": 9.0,
+      "throat_mm": 39.0,
+      "vent_handle_end_state": "vent_open",
+      "verdict_reason": "",
+      "x_mm": 0.0
+    },
+    {
+      "certifiable_intervals": [
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "certifiable_seconds": 7.0,
+      "chamber": "C",
+      "crossing_times_s": [],
+      "end_photo": "V226-返件一湿B-04-t16s",
+      "end_sha256": "7d5a3786083669a4c06833a093ca7ddb47a789559d74193bd34b941c24408f69",
+      "end_step": 3,
+      "hydraulic_intervals": [
+        [
+          9.0,
+          16.0
+        ]
+      ],
+      "hydraulic_seconds": 7.0,
+      "level_end_mm": 50.0,
+      "level_start_mm": 50.0,
+      "min_level_minus_throat_margin_mm": 1.0,
+      "segment": "S2",
+      "shape": "one-change",
+      "start_step": 2,
+      "strip_board_xy": [
+        449,
+        338
+      ],
+      "strip_dry_fraction": 1.0,
+      "strip_observed": "dry",
+      "strip_rgb": [
+        190.0,
+        205.0,
+        105.0
+      ],
+      "strip_verdict": "certified-dry",
+      "strip_wet_fraction": 0.0,
+      "t_end_s": 16.0,
+      "t_start_s": 9.0,
+      "throat_mm": 51.0,
+      "vent_handle_end_state": "vent_open",
+      "verdict_reason": "",
+      "x_mm": 0.0
+    }
+  ],
+  "statistics": {
+    "B_certifiable_seconds": 7.0,
+    "C_certifiable_seconds": 14.0,
+    "conflicts": 1,
+    "expected_triggers": 4,
+    "issues": 1,
+    "missing": 0,
+    "photographed_triggers": 4,
+    "state": "different"
+  },
+  "title": "V226 独立返件排气核对 · Receive an independent vent handover return"
+}
